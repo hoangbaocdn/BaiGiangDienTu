@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý văn bản (Word) – Bài giảng</title>
+<meta name="description" content="Bài giảng Xử lý văn bản với Microsoft Word: định dạng ký tự, đoạn văn, quy tắc canh lề theo Nghị định 30, bảng biểu, mục lục, trộn thư.">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel2:#eef1f4; --line:#d6dce2; --txt:#1f2328; --muted:#5b6570;
+  --accent:#1d4f91; --accent-bg:#e7eefb; --accent-strong:#2b579a; --link:#0a5fc4;
+  --s1:#0a5fc4; --s2:#b4570b; --s3:#1a7f37; --s4:#7a3fc4; --s5:#8a6100; --s6:#0e7c86; --s7:#c0362c; --s8:#3d4752;
+  --good:#1a7f37; --good-bg:#e9f7ee; --bad:#c0362c; --bad-bg:#fdeceb;
+  --code-bg:#f3f5f8; --code-txt:#24292f; --c-com:#6e7781; --c-str:#0a6b3d; --c-kw:#c0362c; --c-tag:#116329;
+  --c-lit:#0550ae; --c-num:#0550ae; --c-fn:#7a3fc4;
+  --shadow:0 1px 2px rgba(15,23,42,.06);
+  --font:'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono:'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --panel:#161b22; --panel2:#1d2430; --line:#2d333b; --txt:#e6edf3; --muted:#8b949e;
+    --accent:#8ab4f8; --accent-bg:rgba(43,87,154,.22); --accent-strong:#5b8def; --link:#6cb6ff;
+    --s1:#6cb6ff; --s2:#ffa657; --s3:#7ee787; --s4:#d2a8ff; --s5:#f2cc60; --s6:#56d4dd; --s7:#ff7b72; --s8:#c9d1d9;
+    --good:#7ee787; --good-bg:rgba(126,231,135,.08); --bad:#ff7b72; --bad-bg:rgba(255,123,114,.08);
+    --code-bg:#11161d; --code-txt:#c9d1d9; --c-com:#8b949e; --c-str:#a5d6ff; --c-kw:#ff7b72; --c-tag:#7ee787;
+    --c-lit:#79c0ff; --c-num:#79c0ff; --c-fn:#d2a8ff; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1d2430; --line:#2d333b; --txt:#e6edf3; --muted:#8b949e;
+  --accent:#8ab4f8; --accent-bg:rgba(43,87,154,.22); --accent-strong:#5b8def; --link:#6cb6ff;
+  --s1:#6cb6ff; --s2:#ffa657; --s3:#7ee787; --s4:#d2a8ff; --s5:#f2cc60; --s6:#56d4dd; --s7:#ff7b72; --s8:#c9d1d9;
+  --good:#7ee787; --good-bg:rgba(126,231,135,.08); --bad:#ff7b72; --bad-bg:rgba(255,123,114,.08);
+  --code-bg:#11161d; --code-txt:#c9d1d9; --c-com:#8b949e; --c-str:#a5d6ff; --c-kw:#ff7b72; --c-tag:#7ee787;
+  --c-lit:#79c0ff; --c-num:#79c0ff; --c-fn:#d2a8ff; --shadow:none;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+code,pre,kbd,textarea{font-family:var(--mono)}
+kbd{font-size:.72em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3em;background:var(--panel2);color:var(--txt)}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:292px;background:var(--panel);border-right:1px solid var(--line);
+  overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 0 calc(env(safe-area-inset-bottom,0px) + 24px);z-index:40}
+.brand{display:block;padding:0 22px 16px;text-decoration:none;color:var(--txt)}
+.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--accent-strong);
+  color:#fff;font-family:var(--mono);font-weight:600;font-size:13px;margin-bottom:10px}
+.brand-t{font-weight:800;font-size:17px;line-height:1.3}
+.brand-s{font-size:13px;color:var(--muted);margin-top:2px}
+.search{margin:4px 18px 10px;position:relative}
+.search input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;font-size:14px}
+.search-r{font-size:12px;color:var(--muted);margin:2px 22px 8px;min-height:18px}
+.nav-home{display:block;margin:0 10px;padding:7px 12px;border-radius:8px;text-decoration:none;color:var(--txt);font-size:14px;font-weight:600}
+.nav-home:hover,.nav-home.active{background:var(--panel2)}
+.nav-group{padding:10px 0 2px}
+.nav-g{margin:0;padding:4px 22px 6px;font-size:13px;font-weight:700;color:var(--txt);display:flex;flex-direction:column;line-height:1.35}
+.nav-g span{font-size:11.5px;font-weight:600;color:var(--accent)}
+.nav-link{display:flex;align-items:baseline;gap:10px;margin:0 10px;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--txt);font-size:14px;line-height:1.4}
+.nav-link .num{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:20px}
+.nav-link .nt{flex:1}
+.nav-link .tick{font-size:12px;color:var(--good);visibility:hidden}
+.nav-link.done .tick{visibility:visible}
+.nav-link:hover{background:var(--panel2)}
+.nav-link.active{background:var(--accent-bg);color:var(--txt);font-weight:600}
+.nav-link.active .num{color:var(--accent)}
+.nav-link.no-match{display:none}
+.menu-btn{display:none}
+
+/* ---------- main ---------- */
+.main{margin-left:292px;padding:40px 48px 80px}
+.wrap{max-width:860px;margin:0 auto}
+.progress{position:fixed;top:0;left:292px;right:0;height:3px;z-index:30;padding-top:env(safe-area-inset-top,0px)}
+.progress i{display:block;height:3px;width:0;background:var(--accent-strong)}
+
+/* home */
+.home h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;font-weight:800;margin:8px 0 14px;letter-spacing:-.02em;max-width:18ch}
+.home .lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin:0 0 22px}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:9px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt)}
+.btn.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.roadmap{list-style:none;margin:0;padding:0;position:relative}
+.roadmap::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.stage{position:relative;padding:0 0 26px 46px}
+.stage::before{content:"";position:absolute;left:8px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--accent-strong)}
+.stage-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.stage-n{font-size:13px;font-weight:700;color:var(--accent)}
+.stage h3{margin:0;font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:baseline;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--txt);font-size:14px}
+.chip b{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:600}
+.chip:hover{border-color:var(--accent-strong)}
+.chip.done{border-color:var(--good)}
+.chip.done b{color:var(--good)}
+.how{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.how h2{font-size:1.1rem;margin:0 0 8px}
+.how ol{margin:0;padding-left:20px}
+.how li{margin:4px 0}
+
+/* session head */
+.s-head{display:flex;gap:24px;align-items:flex-start;margin-bottom:22px}
+.s-num{font-family:var(--mono);font-weight:600;font-size:clamp(3.4rem,8vw,5.6rem);line-height:.9;color:var(--accent-strong);letter-spacing:-.04em;
+  -webkit-text-stroke:0;flex:none}
+.s-group{margin:4px 0 6px;font-size:14px;color:var(--muted)}
+.s-head h2{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.22;margin:0 0 12px;font-weight:800;letter-spacing:-.015em}
+.done-toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer}
+.done-toggle input{width:17px;height:17px;accent-color:var(--good)}
+.s-toc{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.s-toc a{display:flex;flex-direction:column;padding:8px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--txt);font-size:14px;line-height:1.35;background:var(--panel);max-width:100%}
+.s-toc a span{font-size:12px;color:var(--accent);font-weight:600}
+.s-toc a:hover{border-color:var(--accent-strong)}
+
+/* content */
+.s-body p{margin:.55em 0;max-width:72ch}
+.s-body ul{margin:.4em 0 .8em;padding-left:1.3em;max-width:72ch}
+.s-body li{margin:.3em 0}
+.s-body li::marker{color:var(--muted)}
+h3.part{font-size:1.45rem;line-height:1.3;margin:44px 0 6px;display:flex;flex-direction:column;gap:2px;font-weight:800;letter-spacing:-.01em}
+h3.part .part-no{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:0}
+h4.sub{font-size:1.02rem;margin:22px 0 6px;font-weight:700}
+.step{display:grid;grid-template-columns:34px 1fr;column-gap:14px;margin:22px 0 4px}
+.step-h{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-weight:700;font-size:1.06rem;color:var(--sc)}
+.step-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--sc);font-family:var(--mono);font-size:14px;font-weight:600;color:var(--sc);flex:none;background:var(--panel)}
+.step-b{grid-column:2;min-width:0;border-left:2px solid var(--line);margin-left:-31px;padding-left:29px;padding-top:4px}
+.step.s1{--sc:var(--s1)}.step.s2{--sc:var(--s2)}.step.s3{--sc:var(--s3)}.step.s4{--sc:var(--s4)}
+.step.s5{--sc:var(--s5)}.step.s6{--sc:var(--s6)}.step.s7{--sc:var(--s7)}.step.s8{--sc:var(--s8)}
+.code{position:relative;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--code-bg);overflow:hidden}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6;color:var(--code-txt);tab-size:4}
+.code .copy{position:absolute;top:6px;right:6px;font:600 12px var(--font);padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s}
+.code:hover .copy,.code .copy:focus-visible{opacity:1}
+@media (hover:none){.code .copy{opacity:1}}
+.c{color:var(--c-com);font-style:italic}.s{color:var(--c-str)}.k{color:var(--c-kw)}.t{color:var(--c-tag)}.l{color:var(--c-lit)}.n{color:var(--c-num)}.f{color:var(--c-fn)}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+.tbl th{background:var(--panel2);text-align:left;padding:9px 12px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top;background:var(--panel)}
+p.bad,p.good{display:flex;gap:10px;padding:9px 14px;border-radius:8px;margin:12px 0 6px;max-width:none}
+p.bad{background:var(--bad-bg)}p.good{background:var(--good-bg)}
+p.bad .ic{color:var(--bad);font-weight:800}p.good .ic{color:var(--good);font-weight:800}
+p.tip,p.warn{padding:9px 14px;border-left:3px solid var(--s6);background:var(--panel2);border-radius:0 8px 8px 0}
+p.warn{border-left-color:var(--s2)}
+
+/* lab */
+.lab{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);margin:14px 0 8px;box-shadow:var(--shadow)}
+.lab-head{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lab-note{margin:0!important;font-size:13.5px;color:var(--muted);flex:1;min-width:220px;line-height:1.5}
+.lab-actions{display:flex;gap:8px}
+.lab-actions button{font:600 14px var(--font);padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lab-actions .btn-run{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.lab-actions .btn-run kbd{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.lab-editor textarea{display:block;width:100%;height:440px;resize:vertical;border:0;border-right:1px solid var(--line);padding:14px 16px;font-size:13px;line-height:1.6;background:var(--code-bg);color:var(--code-txt);tab-size:4;white-space:pre;overflow:auto}
+.lab-editor textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--link)}
+.lab-out{display:flex;flex-direction:column;min-height:440px}
+.lab-out iframe{flex:1 1 60%;min-height:200px;width:100%;border:0;background:#fff}
+.lab-out iframe.hide{display:none}
+.console{flex:1 1 40%;display:flex;flex-direction:column;border-top:1px solid var(--line);min-height:140px;max-height:440px}
+.lab-out iframe.hide + .console{border-top:0;max-height:none}
+.console-h{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--panel2)}
+.console-h button{font:600 12px var(--font);border:0;background:none;color:var(--link);cursor:pointer}
+.console-b{flex:1;overflow:auto;padding:6px 0;font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--code-bg)}
+.console-b div{padding:2px 12px;white-space:pre-wrap;word-break:break-word;border-bottom:1px solid transparent;color:var(--code-txt)}
+.console-b .warn{color:var(--s2)}.console-b .error{color:var(--bad);background:var(--bad-bg)}.console-b .info{color:var(--muted)}
+.console-b .empty{color:var(--muted);font-style:italic}
+
+/* exercise */
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px;margin-top:10px}
+.ex-group{font-size:1rem;margin:16px 0 4px;color:var(--accent)}
+.exercise ol{list-style:none;margin:0;padding:0}
+.exercise li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.exercise li:first-child{border-top:0}
+.bai{font-weight:700;font-size:14px;color:var(--muted);padding-top:1px}
+
+.prevnext{display:flex;justify-content:space-between;gap:12px;margin-top:54px;padding-top:22px;border-top:1px solid var(--line)}
+.pn{display:flex;flex-direction:column;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--txt);font-weight:600;max-width:48%;background:var(--panel)}
+.pn small{font-weight:500;color:var(--muted);font-size:13px}
+.pn.next{text-align:right;margin-left:auto}
+.pn:hover{border-color:var(--accent-strong)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+
+/* responsive */
+@media (max-width:1100px){.lab-grid{grid-template-columns:1fr}.lab-editor textarea{border-right:0;border-bottom:1px solid var(--line);height:340px}.lab-out{min-height:380px}}
+@media (max-width:960px){
+  .sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25);width:min(86vw,320px)}
+  .sidebar.open{transform:none}
+  .main{margin-left:0;padding:calc(env(safe-area-inset-top,0px) + 70px) 18px 60px}
+  .progress{left:0}
+  .menu-btn{display:inline-flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:50;font:600 14px var(--font);padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--txt);box-shadow:var(--shadow);cursor:pointer}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:35}
+  .s-head{gap:14px}
+  .exercise li{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:560px){.s-head{flex-direction:column;gap:4px}.prevnext{flex-direction:column}.pn{max-width:100%}.step-b{margin-left:-31px}}
+/* boxes for unnumbered sections */
+.step.box{--sc:var(--s6)}
+.step.b-goal{--sc:var(--accent-strong)}
+.step.b-rubric{--sc:var(--s3)}
+.step.b-home{--sc:var(--s2)}
+.step.b-step{--sc:var(--s1)}
+.step.b-info{--sc:var(--s4)}
+.step.box .step-n{font-size:13px}
+.s-body > .tbl:first-child{margin-top:18px}
+.p{color:var(--c-fn)}
+
+.mn{font-weight:600;font-style:italic;color:var(--accent)}
+.s-body kbd{white-space:nowrap}
+.figure{margin:14px 0;text-align:center}
+.figure svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.mau{background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;font-family:"Times New Roman",Times,serif;font-size:16px;margin:8px 0}
+.wd{border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;background:var(--panel)}
+.wd-t{font-weight:700;margin:0 0 4px;color:var(--accent)}
+.wd-t::before{content:"▶ ";font-size:.8em}
+.wd-d{margin:0 0 10px;color:var(--muted);font-size:15px}
+.wd textarea,.wd input[type=number],.wd select{width:100%;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt)}
+
+.wd textarea{font-weight:400;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.5;resize:vertical}
+.wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+.wd-grid.g2{grid-template-columns:1fr 1fr}
+.wd-grid label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.wd-grid label.ck{flex-direction:row;align-items:flex-start;gap:8px;font-weight:500}
+.wd-grid label.ck input{width:auto;margin-top:5px}
+.wd-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wbtn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer}
+.wbtn.pri{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.wd-out{font-size:15px}
+.wd-out table{width:100%;border-collapse:collapse;margin-top:8px}
+.wd-out td,.wd-out th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.ok{color:#15803d;font-weight:700}.ng{color:#b91c1c;font-weight:700}
+.lg-text{font-family:"Times New Roman",Times,serif;font-size:17px;line-height:1.8;background:#fff;color:#111;border-radius:8px;padding:10px 12px;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.lg-err{background:#fecaca;border-bottom:2px solid #dc2626;border-radius:2px}
+.dv-page{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:20px 22px;font-family:"Times New Roman",Times,serif;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dv-page p{margin:0}
+.lt-wrap{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:start}
+.lt-page{width:210px;height:297px;background:#fff;border:1px solid #64748b;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.lt-area{position:absolute;border:1px dashed #2b579a;background:#e8f0fe;padding:6px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.lt-area i{display:block;height:4px;border-radius:2px;background:#9aa7b8}
+.lt-area i:nth-child(4n){width:60%}
+.wr-page{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:18px 20px;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.6;position:relative;overflow:hidden;min-height:170px}
+.wr-page p{margin:0}
+.wr-img{display:inline-flex;align-items:center;justify-content:center;width:120px;height:80px;background:linear-gradient(135deg,#60a5fa,#2b579a);color:#fff;font:700 14px Arial,sans-serif;border-radius:4px;vertical-align:middle;margin:0 6px}
+.wr-page[data-w=square] .wr-img{float:right;margin:4px 0 4px 12px}
+.wr-page[data-w=tb] .wr-img{display:flex;margin:8px auto}
+.wr-page[data-w=behind] .wr-img{position:absolute;right:60px;top:40px;opacity:.55;z-index:0}
+.wr-page[data-w=behind] p{position:relative;z-index:1}
+.wr-page[data-w=front] .wr-img{position:absolute;right:60px;top:40px;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.st-pages{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.st-pg{width:84px;height:118px;background:#fff;color:#111;border:1px solid #94a3b8;border-radius:3px;position:relative;font:12px Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.st-pg b{position:absolute;top:5px;left:0;right:0;font-size:12px;color:#1d4f91}
+.st-pg.sec2{border-color:#2b579a;border-width:2px}
+.st-sep{align-self:center;font:11px Arial,sans-serif;color:#b45309;writing-mode:vertical-rl;transform:rotate(180deg)}
+.tt-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tt-wrap label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.tt-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tt-page{background:#fff;color:#111;border:2px double #b45309;border-radius:4px;padding:14px;font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.tt-page .f{background:#fef3c7;font-weight:700}
+.tt-page::before{content:attr(data-n);display:block;font:11px Arial,sans-serif;color:#64748b;margin-bottom:4px}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);margin:16px 0}
+.fc-q{font-size:18px;font-weight:700;margin:6px 0 12px}
+.fc-a{display:flex;flex-wrap:wrap;gap:8px}
+.fc-a button{font:inherit;font-size:15px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer}
+.fc-a button.right{background:#dcfce7;border-color:#16a34a}
+.fc-a button.wrong{background:#fee2e2;border-color:#dc2626}
+@media (max-width:720px){.lt-wrap,.tt-wrap{grid-template-columns:1fr}.lt-page{margin:0 auto}}
+</style>
+</head>
+<body>
+<button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Mục lục</button>
+<div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">W</span>
+    <div class="brand-t">Xử lý văn bản (Word)</div>
+    <div class="brand-s">Tin học · 4 buổi · 16 giờ</div>
+  </a>
+  <div class="search"><input type="search" id="q" placeholder="Tìm trong bài giảng..." aria-label="Tìm trong bài giảng"></div>
+  <p class="search-r" id="qr"></p>
+  <a class="nav-home" href="#home">Giới thiệu &amp; lộ trình</a>
+  <div class="nav-group"><p class="nav-g"><span>Xử lý văn bản cơ bản</span>Giáo án 03 – 05</p><a class="nav-link" href="#b01" data-n="1"><span class="num">01</span><span class="nt">Làm quen Word &amp; định dạng ký tự</span><span class="tick" aria-hidden="true">✓</span></a><a class="nav-link" href="#b02" data-n="2"><span class="num">02</span><span class="nt">Đoạn văn, trang &amp; quy tắc canh lề</span><span class="tick" aria-hidden="true">✓</span></a><a class="nav-link" href="#b03" data-n="3"><span class="num">03</span><span class="nt">Bảng biểu &amp; đồ họa</span><span class="tick" aria-hidden="true">✓</span></a></div><div class="nav-group"><p class="nav-g"><span>Nâng cao</span>Giáo án 06</p><a class="nav-link" href="#b04" data-n="4"><span class="num">04</span><span class="nt">Nâng cao: mục lục, trộn thư, in ấn</span><span class="tick" aria-hidden="true">✓</span></a></div><div class="nav-group"><p class="nav-g"><span>Phụ lục</span>Ôn tập</p><a class="nav-link" href="#b05" data-n="5"><span class="num">PL</span><span class="nt">Phím tắt &amp; ôn tập</span><span class="tick" aria-hidden="true">✓</span></a></div>
+</aside>
+<main class="main"><div class="wrap">
+<section class="home" id="home">
+  <h1>Xử lý văn bản với Microsoft Word</h1>
+  <p class="lead">Phần Xử lý văn bản của môn Tin học (lớp T26TP1, Giáo án 03 – 06, 4 buổi × 4 giờ). Từ làm quen Word, nhập và định dạng ký tự, định dạng đoạn văn và <strong>quy tắc canh lề theo Nghị định 30/2020/NĐ-CP</strong>, đến bảng biểu, hình ảnh và các kỹ năng nâng cao: mục lục tự động, đánh số trang, trộn thư, in ấn. Mỗi buổi có lý thuyết, các bước thực hiện, lỗi thường gặp, bài thực hành và thực hành ảo ngay trên trang.</p>
+  <div class="home-actions">
+    <a class="btn primary" id="continueBtn" href="#b01">Bắt đầu từ buổi 1</a>
+    <a class="btn" href="#b02-p6">Quy tắc canh lề NĐ 30</a>
+  </div>
+  <ol class="roadmap"><li class="stage"><div class="stage-h"><span class="stage-n">Buổi 1</span><h3>Làm quen Word, nhập văn bản và định dạng ký tự</h3></div><div class="chips"><a href="#b01-p1" class="chip" data-n="1"><b>1.1</b>Văn bản và xử lý văn bản</a><a href="#b01-p2" class="chip" data-n="1"><b>1.2</b>Giao diện Microsoft Word</a><a href="#b01-p3" class="chip" data-n="1"><b>1.3</b>Nhập văn bản tiếng Việt và quy tắc soạn thảo</a><a href="#b01-p4" class="chip" data-n="1"><b>1.4</b>Chọn, sửa, sao chép, tìm và thay thế</a><a href="#b01-p5" class="chip" data-n="1"><b>1.5</b>Định dạng ký tự</a></div></li><li class="stage"><div class="stage-h"><span class="stage-n">Buổi 2</span><h3>Định dạng đoạn văn, thiết lập trang và quy tắc canh lề</h3></div><div class="chips"><a href="#b02-p1" class="chip" data-n="2"><b>2.1</b>Đoạn văn và căn lề đoạn</a><a href="#b02-p2" class="chip" data-n="2"><b>2.2</b>Khoảng cách dòng và khoảng cách đoạn</a><a href="#b02-p3" class="chip" data-n="2"><b>2.3</b>Danh sách: dấu đầu dòng và đánh số</a><a href="#b02-p4" class="chip" data-n="2"><b>2.4</b>Điểm dừng Tab (Tab stops)</a><a href="#b02-p5" class="chip" data-n="2"><b>2.5</b>Kẻ khung, tô nền, chữ cái lớn đầu đoạn, chia cột</a><a href="#b02-p6" class="chip" data-n="2"><b>2.6</b>Thiết lập trang và quy tắc canh lề</a></div></li><li class="stage"><div class="stage-h"><span class="stage-n">Buổi 3</span><h3>Bảng biểu, hình ảnh và đối tượng đồ họa</h3></div><div class="chips"><a href="#b03-p1" class="chip" data-n="3"><b>3.1</b>Tạo bảng</a><a href="#b03-p2" class="chip" data-n="3"><b>3.2</b>Hiệu chỉnh bảng</a><a href="#b03-p3" class="chip" data-n="3"><b>3.3</b>Hình ảnh</a><a href="#b03-p4" class="chip" data-n="3"><b>3.4</b>Hình vẽ, hộp văn bản, chữ nghệ thuật, SmartArt</a><a href="#b03-p5" class="chip" data-n="3"><b>3.5</b>Ký hiệu đặc biệt và công thức toán</a></div></li><li class="stage"><div class="stage-h"><span class="stage-n">Buổi 4</span><h3>Định dạng nâng cao: tài liệu nhiều trang, trộn thư và in ấn</h3></div><div class="chips"><a href="#b04-p1" class="chip" data-n="4"><b>4.1</b>Kiểu định dạng (Styles)</a><a href="#b04-p2" class="chip" data-n="4"><b>4.2</b>Mục lục tự động, chú thích và danh mục hình</a><a href="#b04-p3" class="chip" data-n="4"><b>4.3</b>Đầu trang, chân trang, số trang và ngắt phần</a><a href="#b04-p4" class="chip" data-n="4"><b>4.4</b>Chú thích cuối trang và siêu liên kết</a><a href="#b04-p5" class="chip" data-n="4"><b>4.5</b>Trộn thư (Mail Merge)</a><a href="#b04-p6" class="chip" data-n="4"><b>4.6</b>Kiểm tra, bảo vệ, xuất bản và in</a></div></li><li class="stage"><div class="stage-h"><span class="stage-n">Phụ lục</span><h3>Tổng hợp phím tắt và ôn tập nhanh</h3></div><div class="chips"><a href="#b05" class="chip" data-n="5"><b>PL</b>Phím tắt &amp; thẻ ôn tập</a></div></li></ol>
+  <div class="how">
+    <h2>Cách học với trang này</h2>
+    <ol>
+      <li>Mở Microsoft Word song song với trang này; đọc từng phần và làm theo các bước ngay trên máy.</li>
+      <li>Các ô <strong>Thực hành ảo</strong> giúp thử nhanh: kiểm tra lỗi gõ, định dạng đoạn văn, đặt lề trang, bố trí ảnh, đánh số trang, trộn thư.</li>
+      <li>Cuối mỗi buổi làm các <strong>Bài thực hành</strong>, lưu file đúng tên theo yêu cầu và nộp cho giảng viên.</li>
+      <li>Đánh dấu "đã học xong" để theo dõi tiến độ; dùng ô tìm kiếm (ví dụ "lề", "mục lục", "trộn thư").</li>
+    </ol>
+  </div>
+</section>
+
+<article class="session" id="b01" data-n="1" hidden>
+  <header class="s-head">
+    <div class="s-num" aria-hidden="true">01</div>
+    <div class="s-meta">
+      <p class="s-group">Giáo án 03 · Xử lý văn bản cơ bản</p>
+      <h2>Làm quen Word, nhập văn bản và định dạng ký tự</h2>
+      <label class="done-toggle"><input type="checkbox" data-done="1"> Đánh dấu đã học xong buổi này</label>
+    </div>
+  </header>
+  <nav class="s-toc" aria-label="Nội dung buổi 1"><a href="#b01-p1" data-jump="b01-p1"><span>Phần 1</span>Văn bản và xử lý văn bản</a><a href="#b01-p2" data-jump="b01-p2"><span>Phần 2</span>Giao diện Microsoft Word</a><a href="#b01-p3" data-jump="b01-p3"><span>Phần 3</span>Nhập văn bản tiếng Việt và quy tắc soạn thảo</a><a href="#b01-p4" data-jump="b01-p4"><span>Phần 4</span>Chọn, sửa, sao chép, tìm và thay thế</a><a href="#b01-p5" data-jump="b01-p5"><span>Phần 5</span>Định dạng ký tự</a><a href="#b01-p6" data-jump="b01-p6"><span>Phần 6</span>Lỗi thường gặp và cách khắc phục</a><a href="#b01-p7" data-jump="b01-p7"><span>Phần 7</span>Bài thực hành</a></nav>
+  <div class="s-body"><div class="tbl"><table><thead><tr><th>Buổi</th><th>Giáo án</th><th>Thời lượng</th><th>Phân bổ</th></tr></thead><tbody><tr><td>1</td><td>Giáo án 03 – Xử lý văn bản</td><td>4 giờ (240 phút)</td><td>Lý thuyết liên quan 30' · Hướng dẫn ban đầu 38' · Thực hành 150' · Dẫn nhập, củng cố, tự học 22'</td></tr></tbody></table></div><div class="step box b-goal"><div class="step-h"><span class="step-n">◎</span>Mục tiêu</div><div class="step-b"><ul><li>Trình bày được khái niệm văn bản, xử lý văn bản và quy trình soạn thảo một văn bản.</li><li>Nhận biết và sử dụng được các thành phần trên giao diện Microsoft Word.</li><li>Tạo mới, mở, lưu văn bản dưới dạng .docx và .pdf.</li><li>Nhập văn bản tiếng Việt đúng quy tắc soạn thảo; chọn, sao chép, di chuyển, tìm và thay thế văn bản.</li><li>Định dạng được ký tự: phông, cỡ, kiểu, màu, chỉ số trên/dưới, đổi chữ hoa/thường, sao chép định dạng.</li></ul></div></div><h3 class="part" id="b01-p1"><span class="part-no">Phần 1</span>Văn bản và xử lý văn bản</h3><p><strong>Văn bản</strong> là thông tin được ghi lại bằng chữ viết (kèm bảng, hình ảnh…) để truyền đạt, lưu trữ: đơn từ, giấy mời, báo cáo, hợp đồng, bài luận, tờ rơi…</p><p><strong>Xử lý văn bản</strong> là dùng phần mềm máy tính để nhập, chỉnh sửa, trình bày, lưu và in văn bản. Phần mềm phổ biến nhất là <strong>Microsoft Word</strong>; các phần mềm tương tự: Google Docs, LibreOffice Writer, WPS Writer.</p><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Quy trình soạn thảo một văn bản</div><div class="step-b"><ol><li><strong>Nhập nội dung</strong> – gõ hết chữ trước, chưa cần trình bày.</li><li><strong>Chỉnh sửa</strong> – đọc lại, sửa lỗi chính tả, thêm/bớt, sắp xếp lại ý.</li><li><strong>Định dạng</strong> – thiết lập trang, căn lề, định dạng ký tự, đoạn văn, chèn bảng/hình.</li><li><strong>Lưu và xuất bản</strong> – lưu file .docx, xuất PDF hoặc in ra giấy.</li></ol></div></div><p class="tip"><strong>Mẹo:</strong> Thói quen tốt: <strong>nhập hết nội dung rồi mới định dạng</strong>. Vừa gõ vừa chỉnh màu, chỉnh cỡ chữ làm chậm và dễ sai định dạng không đồng nhất.</p><h3 class="part" id="b01-p2"><span class="part-no">Phần 2</span>Giao diện Microsoft Word</h3><div class="tbl"><table><thead><tr><th>Thành phần</th><th>Vị trí</th><th>Công dụng</th></tr></thead><tbody><tr><td>Thanh tiêu đề</td><td>Trên cùng</td><td>Tên file đang mở; nút thu nhỏ, phóng to, đóng</td></tr><tr><td>Quick Access Toolbar</td><td>Góc trên bên trái</td><td>Nút dùng nhanh: Lưu, Hoàn tác (Undo), Làm lại (Redo); thêm được nút khác</td></tr><tr><td>Tab File (Backstage)</td><td>Đầu thanh Ribbon</td><td>New, Open, Save, Save As, Print, Export, Options</td></tr><tr><td>Ribbon</td><td>Dưới thanh tiêu đề</td><td>Các thẻ lệnh: Home, Insert, Design, Layout, References, Mailings, Review, View</td></tr><tr><td>Thước (Ruler)</td><td>Trên và trái vùng soạn thảo</td><td>Xem/kéo lề, thụt đầu dòng, điểm dừng Tab. Bật bằng <span class="mn">View › Ruler</span></td></tr><tr><td>Vùng soạn thảo</td><td>Giữa màn hình</td><td>Nơi nhập và trình bày nội dung; con trỏ nhấp nháy là vị trí gõ</td></tr><tr><td>Thanh trạng thái</td><td>Dưới cùng</td><td>Số trang, số từ, ngôn ngữ, chế độ xem, thanh thu phóng (Zoom)</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>Thẻ (Tab)</th><th>Nhóm lệnh chính dùng trong học phần</th></tr></thead><tbody><tr><td>Home</td><td>Clipboard (sao chép, dán), Font (ký tự), Paragraph (đoạn văn), Styles, Editing (tìm, thay thế)</td></tr><tr><td>Insert</td><td>Table, Pictures, Shapes, SmartArt, Header/Footer, Page Number, Text Box, WordArt, Symbol, Equation</td></tr><tr><td>Layout</td><td>Margins, Orientation, Size, Columns, Breaks; Indent và Spacing của đoạn</td></tr><tr><td>References</td><td>Table of Contents (mục lục), Footnote, Caption</td></tr><tr><td>Mailings</td><td>Trộn thư (Mail Merge)</td></tr><tr><td>Review</td><td>Kiểm tra chính tả, Comment, Track Changes, Restrict Editing</td></tr><tr><td>View</td><td>Chế độ xem, Ruler, Navigation Pane, Zoom</td></tr></tbody></table></div><h4 class="sub">Các chế độ xem</h4><ul><li><strong>Print Layout</strong> (mặc định): thấy văn bản đúng như khi in – dùng khi soạn thảo, trình bày.</li><li><strong>Read Mode</strong>: chế độ đọc, ẩn Ribbon.</li><li><strong>Web Layout</strong>: xem như trang web, không chia trang.</li><li><strong>Outline / Draft</strong>: xem dàn ý, bản nháp (ít dùng).</li></ul><h4 class="sub">Tạo, mở, lưu văn bản</h4><div class="tbl"><table><thead><tr><th>Thao tác</th><th>Lệnh</th><th>Phím tắt</th></tr></thead><tbody><tr><td>Tạo văn bản mới</td><td><span class="mn">File › New › Blank document</span></td><td><kbd>Ctrl+N</kbd></td></tr><tr><td>Mở văn bản</td><td><span class="mn">File › Open</span></td><td><kbd>Ctrl+O</kbd></td></tr><tr><td>Lưu</td><td><span class="mn">File › Save</span> (lần đầu sẽ hỏi tên file và nơi lưu)</td><td><kbd>Ctrl+S</kbd></td></tr><tr><td>Lưu với tên khác / định dạng khác</td><td><span class="mn">File › Save As</span></td><td><kbd>F12</kbd></td></tr><tr><td>Xuất PDF</td><td><span class="mn">File › Save As</span> › chọn kiểu <em>PDF</em>, hoặc <span class="mn">File › Export › Create PDF</span></td><td></td></tr><tr><td>Đóng văn bản</td><td><span class="mn">File › Close</span></td><td><kbd>Ctrl+W</kbd></td></tr></tbody></table></div><p class="warn"><strong>Lưu ý:</strong> Đặt tên file có nghĩa, không dấu, không khoảng trắng thừa: <code>BaiTap1_NguyenVanAn.docx</code>. Lưu ngay sau khi tạo file và nhấn <kbd>Ctrl+S</kbd> thường xuyên để không mất bài khi mất điện.</p><h3 class="part" id="b01-p3"><span class="part-no">Phần 3</span>Nhập văn bản tiếng Việt và quy tắc soạn thảo</h3><p>Gõ tiếng Việt bằng bộ gõ <strong>Unikey</strong> (hoặc EVKey). Thiết lập chuẩn: <strong>Bảng mã: Unicode</strong>, <strong>Kiểu gõ: Telex</strong> (hoặc VNI). Với bảng mã Unicode dùng được mọi phông Unicode: Times New Roman, Arial, Calibri…</p><div class="tbl"><table><thead><tr><th>Telex</th><th>Kết quả</th><th>Telex</th><th>Kết quả</th></tr></thead><tbody><tr><td>aa, ee, oo</td><td>â, ê, ô</td><td>s</td><td>dấu sắc</td></tr><tr><td>aw, ow, uw (hoặc w)</td><td>ă, ơ, ư</td><td>f</td><td>dấu huyền</td></tr><tr><td>dd</td><td>đ</td><td>r</td><td>dấu hỏi</td></tr><tr><td>z</td><td>xóa dấu vừa gõ</td><td>x / j</td><td>dấu ngã / dấu nặng</td></tr></tbody></table></div><h4 class="sub">Quy tắc gõ văn bản</h4><div class="tbl"><table><thead><tr><th>Quy tắc</th><th>Sai</th><th>Đúng</th></tr></thead><tbody><tr><td>Dấu câu (. , ; : ! ?) dính liền chữ đứng trước, sau dấu là 1 khoảng trắng</td><td>Hôm nay , trời đẹp .Chúng tôi</td><td>Hôm nay, trời đẹp. Chúng tôi</td></tr><tr><td>Dấu mở ngoặc, mở nháy dính chữ phía sau; đóng ngoặc dính chữ phía trước</td><td>Word ( Microsoft ) là " phần mềm "</td><td>Word (Microsoft) là "phần mềm"</td></tr><tr><td>Giữa hai từ chỉ có 1 khoảng trắng</td><td>Khoa   Công nghệ</td><td>Khoa Công nghệ</td></tr><tr><td>Chỉ nhấn Enter khi kết thúc một đoạn văn</td><td>Mỗi dòng nhấn Enter một lần</td><td>Để Word tự xuống dòng; hết ý mới Enter</td></tr><tr><td>Không dùng phím cách hoặc Enter để căn chỉnh, sang trang</td><td>Gõ nhiều dấu cách để chữ ra giữa; Enter liên tục để sang trang</td><td>Dùng nút căn giữa <kbd>Ctrl+E</kbd>; ngắt trang bằng <kbd>Ctrl+Enter</kbd></td></tr></tbody></table></div><ul><li><kbd>Shift+Enter</kbd>: xuống dòng nhưng <strong>không</strong> tạo đoạn mới (dùng khi muốn ngắt dòng trong cùng một đoạn).</li><li><kbd>Ctrl+Enter</kbd>: ngắt sang trang mới.</li><li>Nút <strong>Show/Hide ¶</strong> (<span class="mn">Home › Paragraph</span>, <kbd>Ctrl+Shift+8</kbd>): hiện các ký tự ẩn – dấu ¶ là Enter, dấu · là khoảng trắng, → là Tab. Bật lên để kiểm tra văn bản gõ có đúng quy tắc không.</li></ul><div class="wd" id="wd-loigo">
+<p class="wd-t">Thực hành ảo: kiểm tra lỗi gõ văn bản</p>
+<p class="wd-d">Dán hoặc gõ một đoạn văn vào ô dưới. Trang sẽ tô đỏ các lỗi khoảng trắng, dấu câu, dấu ngoặc theo quy tắc soạn thảo.</p>
+<textarea id="lg-in" rows="5" aria-label="Đoạn văn cần kiểm tra">Hôm nay , trời đẹp .Chúng tôi  đi học môn Tin học ( Microsoft Word ) tại phòng máy A305 .</textarea>
+<div class="wd-row"><button type="button" class="wbtn pri" id="lg-check">Kiểm tra</button><button type="button" class="wbtn" id="lg-fix">Sửa tự động</button></div>
+<div class="wd-out" id="lg-out" aria-live="polite"></div>
+</div><h3 class="part" id="b01-p4"><span class="part-no">Phần 4</span>Chọn, sửa, sao chép, tìm và thay thế</h3><div class="tbl"><table><thead><tr><th>Muốn chọn</th><th>Thao tác</th></tr></thead><tbody><tr><td>Một từ</td><td>Nhấp đúp chuột vào từ</td></tr><tr><td>Một đoạn</td><td>Nhấp 3 lần vào đoạn</td></tr><tr><td>Một dòng</td><td>Nhấp vào lề trái, ngang dòng đó</td></tr><tr><td>Một vùng tùy ý</td><td>Kéo chuột; hoặc giữ <kbd>Shift</kbd> + phím mũi tên</td></tr><tr><td>Nhiều vùng rời nhau</td><td>Giữ <kbd>Ctrl</kbd> rồi kéo chọn từng vùng</td></tr><tr><td>Toàn bộ văn bản</td><td><kbd>Ctrl+A</kbd></td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>Thao tác</th><th>Phím tắt</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Sao chép / Cắt / Dán</td><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+X</kbd> / <kbd>Ctrl+V</kbd></td><td>Khi dán chữ từ web, chọn <em>Keep Text Only</em> (biểu tượng chữ A) để bỏ định dạng lạ</td></tr><tr><td>Hoàn tác / Làm lại</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>Hoàn tác được nhiều bước liên tiếp</td></tr><tr><td>Tìm kiếm</td><td><kbd>Ctrl+F</kbd></td><td>Mở khung Navigation, kết quả được tô vàng</td></tr><tr><td>Tìm và thay thế</td><td><kbd>Ctrl+H</kbd></td><td>Nhập <em>Find what</em> và <em>Replace with</em> › Replace All</td></tr><tr><td>Xóa ký tự trước / sau con trỏ</td><td><kbd>Backspace</kbd> / <kbd>Delete</kbd></td><td><kbd>Ctrl+Backspace</kbd> xóa cả một từ</td></tr></tbody></table></div><p class="tip"><strong>Mẹo:</strong> Mẹo sửa nhanh lỗi thừa khoảng trắng: <kbd>Ctrl+H</kbd>, ô <em>Find what</em> gõ 2 dấu cách, ô <em>Replace with</em> gõ 1 dấu cách, bấm <strong>Replace All</strong> nhiều lần đến khi Word báo 0 chỗ thay.</p><h3 class="part" id="b01-p5"><span class="part-no">Phần 5</span>Định dạng ký tự</h3><p>Chọn chữ cần định dạng, dùng nhóm lệnh <span class="mn">Home › Font</span> hoặc mở hộp thoại Font bằng <kbd>Ctrl+D</kbd>.</p><div class="tbl"><table><thead><tr><th>Định dạng</th><th>Nút / lệnh</th><th>Phím tắt</th></tr></thead><tbody><tr><td>Phông chữ, cỡ chữ</td><td>Hộp Font, Font Size</td><td>Tăng / giảm cỡ: <kbd>Ctrl+]</kbd> / <kbd>Ctrl+[</kbd></td></tr><tr><td>Đậm, nghiêng, gạch chân</td><td>B, I, U</td><td><kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+U</kbd></td></tr><tr><td>Gạch ngang chữ</td><td>abc (Strikethrough)</td><td></td></tr><tr><td>Chỉ số dưới (H₂O)</td><td>x₂ (Subscript)</td><td><kbd>Ctrl+=</kbd></td></tr><tr><td>Chỉ số trên (x², m³)</td><td>x² (Superscript)</td><td><kbd>Ctrl+Shift+=</kbd></td></tr><tr><td>Đổi chữ hoa/thường</td><td>Aa (Change Case)</td><td><kbd>Shift+F3</kbd> (bấm nhiều lần để đổi vòng)</td></tr><tr><td>Màu chữ, tô nền chữ</td><td>A (Font Color), bút dạ (Text Highlight)</td><td></td></tr><tr><td>Khoảng cách giữa các ký tự</td><td><kbd>Ctrl+D</kbd> › tab <em>Advanced</em> › Spacing: Expanded / Condensed</td><td></td></tr><tr><td>Xóa hết định dạng ký tự</td><td>Clear All Formatting</td><td><kbd>Ctrl+Space</kbd></td></tr></tbody></table></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Sao chép định dạng bằng Format Painter (chổi quét)</div><div class="step-b"><ol><li>Đặt con trỏ vào chữ <strong>đã có</strong> định dạng mẫu.</li><li>Nhấn nút <strong>Format Painter</strong> (<span class="mn">Home › Clipboard</span>). Nhấp đúp nút này nếu muốn quét cho nhiều chỗ.</li><li>Quét chuột lên đoạn chữ cần áp dụng định dạng.</li><li>Nhấn <kbd>Esc</kbd> để tắt chổi (khi đã nhấp đúp).</li></ol></div></div><p class="warn"><strong>Lưu ý:</strong> Văn bản hành chính dùng <strong>phông Times New Roman, màu đen</strong>. Không trộn quá 2 phông trong một văn bản; không lạm dụng màu và gạch chân – dùng <strong>đậm</strong> để nhấn mạnh.</p><h3 class="part" id="b01-p6"><span class="part-no">Phần 6</span>Lỗi thường gặp và cách khắc phục</h3><div class="tbl"><table><thead><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách khắc phục</th></tr></thead><tbody><tr><td>Chữ hiện thành ký tự lạ (TiÕng ViÖt, Ti?ng Vi?t)</td><td>Sai bảng mã (đang để TCVN3, VNI) hoặc phông không hỗ trợ tiếng Việt</td><td>Đặt bảng mã Unicode trên Unikey; chọn phông Unicode như Times New Roman</td></tr><tr><td>Gõ ra chữ không dấu kiểu "tieengs vieetj"</td><td>Unikey đang ở chế độ E (tiếng Anh)</td><td>Nhấn <kbd>Ctrl+Shift</kbd> hoặc nhấp vào biểu tượng Unikey để chuyển sang V</td></tr><tr><td>Gõ chữ thì chữ phía sau bị mất</td><td>Đang ở chế độ đè chữ (Overtype)</td><td>Nhấn phím <kbd>Insert</kbd></td></tr><tr><td>Định dạng không đều, mỗi đoạn một kiểu</td><td>Vừa gõ vừa định dạng, dán chữ từ web</td><td>Chọn hết <kbd>Ctrl+A</kbd>, <kbd>Ctrl+Space</kbd> rồi định dạng lại; dán bằng Keep Text Only</td></tr><tr><td>Chữ dồn sang trang khác khi sửa</td><td>Dùng Enter để sang trang</td><td>Xóa các dòng trống, dùng <kbd>Ctrl+Enter</kbd></td></tr></tbody></table></div><h3 class="part" id="b01-p7"><span class="part-no">Phần 7</span>Bài thực hành</h3><div class="step box b-home" id="b01-bt1-1"><div class="step-h"><span class="step-n">✎</span>Bài 1.1. Nhập văn bản đúng quy tắc</div><div class="step-b"><ol><li>Tạo văn bản mới, lưu với tên <code>B1_HoTen.docx</code>.</li><li>Nhập đoạn văn mẫu bên dưới, <strong>sửa hết lỗi</strong> khoảng trắng, dấu câu, dấu ngoặc (bật Show/Hide ¶ để kiểm tra).</li><li>Dùng <kbd>Ctrl+H</kbd> thay tất cả cụm "TP HCM" thành "TP. Hồ Chí Minh".</li></ol><p><strong>Đoạn văn mẫu (có lỗi, cần sửa):</strong></p><div class="mau">Trường Cao đẳng Nghề TP HCM  là cơ sở đào tạo nghề nghiệp ( công lập ) .Trường có nhiều khoa , trong đó Khoa Công nghệ Thông tin đào tạo các nghề : Ứng dụng phần mềm ,Quản trị mạng máy tính,Thiết kế đồ họa . Sinh viên tốt nghiệp có thể làm việc tại các doanh nghiệp ở TP HCM và các tỉnh lân cận .</div></div></div><div class="step box b-home" id="b01-bt1-2"><div class="step-h"><span class="step-n">✎</span>Bài 1.2. Định dạng ký tự</div><div class="step-b"><ol><li>Gõ các dòng: <em>Công thức hóa học của nước là H2O; của axit sunfuric là H2SO4.</em> / <em>Diện tích hình vuông: S = a2 (cm2).</em> / <em>Phương trình: x2 + 2x + 1 = 0.</em></li><li>Định dạng đúng chỉ số dưới (H₂O, H₂SO₄) và chỉ số trên (a², cm², x²).</li><li>Dòng tiêu đề "BÀI THỰC HÀNH SỐ 1": Times New Roman, cỡ 16, đậm, chữ hoa, giãn ký tự Expanded 2 pt.</li><li>Tô nền vàng cho các từ khóa: <em>văn bản</em>, <em>định dạng</em>; gạch ngang chữ cho một câu sai bất kỳ.</li><li>Dùng Format Painter chép định dạng tiêu đề sang dòng "BÀI THỰC HÀNH SỐ 2".</li></ol></div></div><div class="step box b-home" id="b01-bt1-3"><div class="step-h"><span class="step-n">✎</span>Bài 1.3. Đổi chữ hoa/thường</div><div class="step-b"><ol><li>Gõ câu: <em>khoa công nghệ thông tin – trường cao đẳng nghề thành phố hồ chí minh</em>.</li><li>Dùng <kbd>Shift+F3</kbd> / Change Case lần lượt đổi thành: CHỮ IN HOA, Viết Hoa Đầu Mỗi Từ, Viết hoa đầu câu.</li><li>Lưu file và xuất thêm một bản PDF cùng tên.</li></ol></div></div><div class="step box b-rubric"><div class="step-h"><span class="step-n">★</span>Ghi nhớ cuối buổi</div><div class="step-b"><ul><li>Quy trình: nhập → chỉnh sửa → định dạng → lưu/in. Nhập hết nội dung rồi mới định dạng.</li><li>Bộ gõ: Unikey, bảng mã Unicode, kiểu gõ Telex; phông Times New Roman.</li><li>Dấu câu dính chữ trước; 1 khoảng trắng giữa các từ; Enter chỉ khi hết đoạn; sang trang bằng Ctrl+Enter.</li><li>Định dạng ký tự: Ctrl+D; B/I/U; chỉ số trên Ctrl+Shift+=, dưới Ctrl+=; đổi hoa/thường Shift+F3; Format Painter.</li></ul></div></div></div>
+  <nav class="prevnext"><span></span><a class="pn next" href="#b02"><small>Buổi 2</small>Đoạn văn, trang &amp; quy tắc canh lề</a></nav>
+</article>
+<article class="session" id="b02" data-n="2" hidden>
+  <header class="s-head">
+    <div class="s-num" aria-hidden="true">02</div>
+    <div class="s-meta">
+      <p class="s-group">Giáo án 04 · Xử lý văn bản cơ bản</p>
+      <h2>Định dạng đoạn văn, thiết lập trang và quy tắc canh lề</h2>
+      <label class="done-toggle"><input type="checkbox" data-done="2"> Đánh dấu đã học xong buổi này</label>
+    </div>
+  </header>
+  <nav class="s-toc" aria-label="Nội dung buổi 2"><a href="#b02-p1" data-jump="b02-p1"><span>Phần 1</span>Đoạn văn và căn lề đoạn</a><a href="#b02-p2" data-jump="b02-p2"><span>Phần 2</span>Khoảng cách dòng và khoảng cách đoạn</a><a href="#b02-p3" data-jump="b02-p3"><span>Phần 3</span>Danh sách: dấu đầu dòng và đánh số</a><a href="#b02-p4" data-jump="b02-p4"><span>Phần 4</span>Điểm dừng Tab (Tab stops)</a><a href="#b02-p5" data-jump="b02-p5"><span>Phần 5</span>Kẻ khung, tô nền, chữ cái lớn đầu đoạn, chia cột</a><a href="#b02-p6" data-jump="b02-p6"><span>Phần 6</span>Thiết lập trang và quy tắc canh lề</a><a href="#b02-p7" data-jump="b02-p7"><span>Phần 7</span>Lỗi thường gặp và cách khắc phục</a><a href="#b02-p8" data-jump="b02-p8"><span>Phần 8</span>Bài thực hành</a></nav>
+  <div class="s-body"><div class="tbl"><table><thead><tr><th>Buổi</th><th>Giáo án</th><th>Thời lượng</th><th>Phân bổ</th></tr></thead><tbody><tr><td>2</td><td>Giáo án 04 – Xử lý văn bản</td><td>4 giờ (240 phút)</td><td>Lý thuyết liên quan 30' · Hướng dẫn ban đầu 38' · Thực hành 150' · Dẫn nhập, củng cố, tự học 22'</td></tr></tbody></table></div><div class="step box b-goal"><div class="step-h"><span class="step-n">◎</span>Mục tiêu</div><div class="step-b"><ul><li>Định dạng được đoạn văn: căn lề, thụt lề, khoảng cách dòng, khoảng cách đoạn.</li><li>Tạo được danh sách dấu đầu dòng, đánh số tự động, danh sách nhiều cấp.</li><li>Sử dụng được điểm dừng Tab để trình bày thẳng hàng, có dấu chấm dẫn.</li><li>Kẻ khung, tô nền đoạn văn, tạo chữ cái lớn đầu đoạn, chia cột báo.</li><li>Thiết lập trang (khổ giấy, hướng giấy, lề trang) và trình bày văn bản đúng <strong>quy tắc canh lề theo Nghị định 30/2020/NĐ-CP</strong>.</li></ul></div></div><h3 class="part" id="b02-p1"><span class="part-no">Phần 1</span>Đoạn văn và căn lề đoạn</h3><p>Một <strong>đoạn văn</strong> (paragraph) là phần văn bản kết thúc bằng một lần nhấn Enter (dấu ¶). Định dạng đoạn áp dụng cho <strong>cả đoạn</strong>, chỉ cần đặt con trỏ vào đoạn – không cần bôi đen.</p><div class="tbl"><table><thead><tr><th>Kiểu căn</th><th>Phím tắt</th><th>Dùng khi</th></tr></thead><tbody><tr><td>Căn trái (Align Left)</td><td><kbd>Ctrl+L</kbd></td><td>Mặc định; ghi chú, danh sách</td></tr><tr><td>Căn giữa (Center)</td><td><kbd>Ctrl+E</kbd></td><td>Tiêu đề, tên văn bản, Quốc hiệu – Tiêu ngữ</td></tr><tr><td>Căn phải (Align Right)</td><td><kbd>Ctrl+R</kbd></td><td>Địa danh – ngày tháng (khi không dùng bảng)</td></tr><tr><td>Căn đều hai bên (Justify)</td><td><kbd>Ctrl+J</kbd></td><td><strong>Nội dung văn bản</strong> – bắt buộc với văn bản hành chính</td></tr></tbody></table></div><h4 class="sub">Thụt lề đoạn (Indent)</h4><p>Mở hộp thoại Paragraph: nút mũi tên nhỏ góc nhóm <span class="mn">Home › Paragraph</span>, hoặc nhấp phải › <em>Paragraph…</em></p><div class="tbl"><table><thead><tr><th>Thông số</th><th>Ý nghĩa</th><th>Trên thước</th></tr></thead><tbody><tr><td>Left / Right</td><td>Cả đoạn lùi vào so với lề trái / lề phải của trang</td><td>Ô vuông dưới cùng bên trái / tam giác bên phải</td></tr><tr><td>Special: First line</td><td>Chỉ <strong>dòng đầu</strong> lùi vào (lùi đầu dòng)</td><td>Tam giác trên cùng bên trái</td></tr><tr><td>Special: Hanging</td><td>Dòng đầu nhô ra, các dòng sau lùi vào (dùng cho danh mục tài liệu tham khảo, định nghĩa)</td><td>Tam giác dưới bên trái</td></tr></tbody></table></div><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Các kiểu thụt lề đoạn văn">
+<rect width="560" height="230" fill="#ffffff"/>
+<g style="font-family:Arial,Helvetica,sans-serif" font-size="13">
+<rect x="10" y="40" width="160" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><line x1="24" y1="52" x2="24" y2="180" stroke="#94a3b8" stroke-dasharray="3 3"/><rect x="46" y="70" width="110" height="5" rx="2" fill="#9aa7b8"/><rect x="24" y="86" width="132" height="5" rx="2" fill="#9aa7b8"/><rect x="24" y="102" width="132" height="5" rx="2" fill="#9aa7b8"/><rect x="24" y="118" width="132" height="5" rx="2" fill="#9aa7b8"/><rect x="24" y="134" width="132" height="5" rx="2" fill="#9aa7b8"/><rect x="24" y="150" width="79.2" height="5" rx="2" fill="#9aa7b8"/><text x="90" y="22" text-anchor="middle" font-weight="bold" fill="#1e293b">First line</text><text x="90" y="212" text-anchor="middle" fill="#475569" font-size="12">Dòng đầu lùi vào</text>
+<rect x="200" y="40" width="160" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><line x1="214" y1="52" x2="214" y2="180" stroke="#94a3b8" stroke-dasharray="3 3"/><rect x="214" y="70" width="132" height="5" rx="2" fill="#9aa7b8"/><rect x="236" y="86" width="110" height="5" rx="2" fill="#9aa7b8"/><rect x="236" y="102" width="110" height="5" rx="2" fill="#9aa7b8"/><rect x="236" y="118" width="110" height="5" rx="2" fill="#9aa7b8"/><rect x="236" y="134" width="110" height="5" rx="2" fill="#9aa7b8"/><rect x="236" y="150" width="66" height="5" rx="2" fill="#9aa7b8"/><text x="280" y="22" text-anchor="middle" font-weight="bold" fill="#1e293b">Hanging</text><text x="280" y="212" text-anchor="middle" fill="#475569" font-size="12">Dòng đầu nhô ra</text>
+<rect x="390" y="40" width="160" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><line x1="404" y1="52" x2="404" y2="180" stroke="#94a3b8" stroke-dasharray="3 3"/><rect x="420" y="70" width="100" height="5" rx="2" fill="#9aa7b8"/><rect x="420" y="86" width="100" height="5" rx="2" fill="#9aa7b8"/><rect x="420" y="102" width="100" height="5" rx="2" fill="#9aa7b8"/><rect x="420" y="118" width="100" height="5" rx="2" fill="#9aa7b8"/><rect x="420" y="134" width="100" height="5" rx="2" fill="#9aa7b8"/><rect x="420" y="150" width="60" height="5" rx="2" fill="#9aa7b8"/><text x="470" y="22" text-anchor="middle" font-weight="bold" fill="#1e293b">Left / Right</text><text x="470" y="212" text-anchor="middle" fill="#475569" font-size="12">Cả đoạn lùi vào hai bên</text>
+</g></svg><figcaption>Hình: Ba kiểu thụt lề đoạn văn</figcaption></figure><p class="warn"><strong>Lưu ý:</strong> Không dùng dấu cách hay phím Tab ở đầu mỗi đoạn để lùi đầu dòng. Hãy đặt <strong>First line</strong> trong hộp thoại Paragraph – khi đổi cỡ chữ, lề vẫn thẳng.</p><h3 class="part" id="b02-p2"><span class="part-no">Phần 2</span>Khoảng cách dòng và khoảng cách đoạn</h3><div class="tbl"><table><thead><tr><th>Thông số (hộp thoại Paragraph)</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Spacing Before / After</td><td>Khoảng trống phía trên / phía dưới mỗi đoạn, tính bằng <strong>pt</strong> (ví dụ 6 pt)</td></tr><tr><td>Line spacing: Single, 1.5 lines, Double</td><td>Giãn dòng theo bội số cỡ chữ: 1 dòng, 1,5 dòng, 2 dòng</td></tr><tr><td>Line spacing: Multiple</td><td>Bội số tùy chọn, ví dụ 1.15, 1.3</td></tr><tr><td>Line spacing: Exactly / At least</td><td>Cố định đúng hoặc tối thiểu một số pt</td></tr><tr><td>Don't add space between paragraphs of the same style</td><td>Nếu đánh dấu, Word bỏ khoảng cách đoạn giữa các đoạn cùng kiểu – nên <strong>bỏ chọn</strong> khi trình bày theo chuẩn</td></tr></tbody></table></div><div class="wd" id="wd-doanvan">
+<p class="wd-t">Thực hành ảo: định dạng đoạn văn</p>
+<p class="wd-d">Thay đổi thông số và xem đoạn văn thay đổi. Bảng bên dưới cho biết từng thông số đã đúng quy định Nghị định 30 chưa.</p>
+<div class="wd-grid">
+<label>Căn lề<select id="dv-align"><option value="left">Căn trái</option><option value="center">Căn giữa</option><option value="right">Căn phải</option><option value="justify">Căn đều</option></select></label>
+<label>Lùi đầu dòng (First line)<select id="dv-indent"><option value="0">0 cm</option><option value="1">1 cm</option><option value="1.27">1,27 cm</option><option value="2">2 cm</option></select></label>
+<label>Cỡ chữ<select id="dv-size"><option>12</option><option>13</option><option selected>14</option><option>16</option></select></label>
+<label>Giãn dòng<select id="dv-line"><option value="1">Single (1,0)</option><option value="1.15" selected>1,15</option><option value="1.3">1,3</option><option value="1.5">1.5 lines</option><option value="2">Double (2,0)</option></select></label>
+<label>Spacing After<select id="dv-after"><option value="0">0 pt</option><option value="6">6 pt</option><option value="12">12 pt</option></select></label>
+</div>
+<div class="wd-row"><button type="button" class="wbtn pri" id="dv-nd30">Đặt theo chuẩn NĐ 30</button></div>
+<div class="dv-page"><p id="dv-p1">Văn bản hành chính là văn bản hình thành trong quá trình chỉ đạo, điều hành, giải quyết công việc của các cơ quan, tổ chức. Nội dung văn bản được trình bày bằng chữ in thường, canh đều cả hai lề, cỡ chữ từ 13 đến 14.</p><p id="dv-p2">Khi xuống dòng, chữ đầu dòng phải được lùi vào từ 1 cm đến 1,27 cm; khoảng cách giữa các đoạn văn tối thiểu là 6 pt; khoảng cách giữa các dòng tối thiểu là dòng đơn, tối đa là 1,5 lines.</p></div>
+<div class="wd-out" id="dv-out"></div>
+</div><p class="tip"><strong>Mẹo:</strong> Muốn tách các đoạn ra cho thoáng, hãy đặt <strong>Spacing After = 6 pt</strong> thay vì nhấn Enter thêm một dòng trống.</p><h3 class="part" id="b02-p3"><span class="part-no">Phần 3</span>Danh sách: dấu đầu dòng và đánh số</h3><ul><li><strong>Bullets</strong> (dấu đầu dòng): <span class="mn">Home › Paragraph › Bullets</span>. Nhấp mũi tên › <em>Define New Bullet</em> để chọn ký hiệu khác (Symbol, Picture).</li><li><strong>Numbering</strong> (đánh số): 1. 2. 3. / a) b) c) / I. II. III. Nhấp mũi tên › <em>Define New Number Format</em> để tự tạo kiểu, ví dụ "Bước 1:".</li><li><strong>Multilevel List</strong> (nhiều cấp): 1 → 1.1 → 1.1.1. Nhấn <kbd>Tab</kbd> để xuống cấp, <kbd>Shift+Tab</kbd> để lên cấp.</li><li>Đánh số lại từ 1: nhấp phải vào số › <em>Restart at 1</em>. Tiếp tục số của danh sách trước: <em>Continue Numbering</em>.</li><li>Chỉnh khoảng cách giữa số và chữ: nhấp phải › <em>Adjust List Indents</em>.</li></ul><p class="warn"><strong>Lưu ý:</strong> Không tự gõ "1.", "2.", "-" bằng tay rồi căn bằng dấu cách. Dùng Numbering/Bullets để thêm, bớt mục thì số tự cập nhật và các dòng thẳng hàng.</p><h3 class="part" id="b02-p4"><span class="part-no">Phần 4</span>Điểm dừng Tab (Tab stops)</h3><p>Tab giúp các cột chữ <strong>thẳng hàng tuyệt đối</strong>, thay cho việc gõ nhiều dấu cách. Mặc định Word đặt tab cách nhau 1,27 cm; ta tự đặt tab tại vị trí mong muốn.</p><div class="tbl"><table><thead><tr><th>Loại tab</th><th>Ký hiệu trên thước</th><th>Chữ được căn</th></tr></thead><tbody><tr><td>Left Tab</td><td>└</td><td>Bắt đầu tại vị trí tab, chạy sang phải</td></tr><tr><td>Center Tab</td><td>┴</td><td>Căn giữa tại vị trí tab (dùng cho phần ký tên)</td></tr><tr><td>Right Tab</td><td>┘</td><td>Kết thúc tại vị trí tab (dùng cho số trang trong mục lục)</td></tr><tr><td>Decimal Tab</td><td>┴ có dấu chấm</td><td>Thẳng hàng theo dấu thập phân (cột số tiền, điểm)</td></tr><tr><td>Bar Tab</td><td>│</td><td>Kẻ một đường dọc tại vị trí tab</td></tr></tbody></table></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Đặt tab có dấu chấm dẫn (Leader) – ví dụ dòng "Họ và tên: ................"</div><div class="step-b"><ol><li>Mở <span class="mn">Home › Paragraph</span> › nút <strong>Tabs…</strong> ở góc dưới hộp thoại.</li><li>Ô <em>Tab stop position</em> nhập vị trí, ví dụ <code>16 cm</code>; chọn <em>Alignment</em>: <strong>Right</strong>; chọn <em>Leader</em>: <strong>2 ......</strong>.</li><li>Nhấn <strong>Set</strong> rồi <strong>OK</strong>.</li><li>Gõ "Họ và tên:" rồi nhấn <kbd>Tab</kbd> – Word tự kéo dấu chấm đến vị trí 16 cm.</li></ol></div></div><p class="tip"><strong>Mẹo:</strong> Xóa tab: kéo ký hiệu tab ra khỏi thước, hoặc mở hộp thoại Tabs › <em>Clear All</em>. Tab chỉ áp dụng cho đoạn đang chọn – muốn dùng cho nhiều dòng thì chọn hết các dòng trước khi đặt.</p><h3 class="part" id="b02-p5"><span class="part-no">Phần 5</span>Kẻ khung, tô nền, chữ cái lớn đầu đoạn, chia cột</h3><div class="tbl"><table><thead><tr><th>Chức năng</th><th>Lệnh</th><th>Ghi chú</th></tr></thead><tbody><tr><td>Kẻ khung / tô nền đoạn</td><td><span class="mn">Home › Paragraph › Borders › Borders and Shading</span></td><td>Tab <em>Borders</em> (khung đoạn), <em>Page Border</em> (khung trang), <em>Shading</em> (nền). <em>Apply to</em>: Paragraph hoặc Text</td></tr><tr><td>Chữ cái lớn đầu đoạn (Drop Cap)</td><td><span class="mn">Insert › Text › Drop Cap › Drop Cap Options</span></td><td><em>Dropped</em> (chìm trong đoạn), <em>Lines to drop</em>: 2–3 dòng</td></tr><tr><td>Chia cột báo</td><td><span class="mn">Layout › Columns › More Columns</span></td><td>Số cột, độ rộng, <em>Line between</em> (đường kẻ giữa cột). Chọn đoạn trước khi chia để chỉ chia phần đó</td></tr><tr><td>Ngắt cột thủ công</td><td><span class="mn">Layout › Breaks › Column</span></td><td><kbd>Ctrl+Shift+Enter</kbd> – đẩy phần sau sang cột tiếp theo</td></tr></tbody></table></div><h3 class="part" id="b02-p6"><span class="part-no">Phần 6</span>Thiết lập trang và quy tắc canh lề</h3><h4 class="sub">6.1. Thiết lập trang (Page Setup)</h4><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Các bước thiết lập trang</div><div class="step-b"><ol><li>Đổi đơn vị đo sang cm: <span class="mn">File › Options › Advanced</span> › mục <em>Display</em> › <em>Show measurements in units of</em>: <strong>Centimeters</strong>.</li><li>Khổ giấy: <span class="mn">Layout › Size</span> › <strong>A4</strong> (21 × 29,7 cm).</li><li>Hướng giấy: <span class="mn">Layout › Orientation</span> › <strong>Portrait</strong> (dọc) hoặc <em>Landscape</em> (ngang).</li><li>Lề trang: <span class="mn">Layout › Margins › Custom Margins</span> › nhập Top, Bottom, Left, Right.</li><li>Muốn mọi văn bản mới đều dùng thông số này: bấm <strong>Set As Default</strong> trong hộp thoại Page Setup.</li></ol></div></div><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" width="560" height="430" role="img" aria-label="Sơ đồ lề trang A4 theo Nghị định 30">
+<rect width="560" height="430" fill="#ffffff"/>
+<rect x="150" y="20" width="270" height="382" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<rect x="190" y="46" width="208" height="331" fill="#e8f0fe" stroke="#2b579a" stroke-dasharray="5 4"/>
+<rect x="214" y="60" width="174" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="73" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="86" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="99" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="112" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="125" width="112.8" height="5" rx="2" fill="#9aa7b8"/>
+<rect x="214" y="150" width="174" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="163" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="176" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="189" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="202" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="215" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="228" width="112.8" height="5" rx="2" fill="#9aa7b8"/>
+<rect x="214" y="252" width="174" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="265" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="278" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="291" width="188" height="5" rx="2" fill="#9aa7b8"/><rect x="200" y="304" width="112.8" height="5" rx="2" fill="#9aa7b8"/>
+<g style="font-family:Arial,Helvetica,sans-serif" font-size="13" fill="#1e293b">
+<line x1="285" y1="20" x2="285" y2="46" stroke="#e11d48" stroke-width="1.5"/>
+<text x="292" y="38" fill="#be123c" font-weight="bold">Trên 20–25 mm</text>
+<line x1="285" y1="377" x2="285" y2="402" stroke="#e11d48" stroke-width="1.5"/>
+<text x="292" y="395" fill="#be123c" font-weight="bold">Dưới 20–25 mm</text>
+<line x1="150" y1="330" x2="190" y2="330" stroke="#e11d48" stroke-width="1.5"/>
+<text x="140" y="326" text-anchor="end" fill="#be123c" font-weight="bold">Trái</text>
+<text x="140" y="343" text-anchor="end" fill="#be123c" font-weight="bold">30–35 mm</text>
+<line x1="398" y1="330" x2="420" y2="330" stroke="#e11d48" stroke-width="1.5"/>
+<text x="430" y="326" fill="#be123c" font-weight="bold">Phải</text>
+<text x="430" y="343" fill="#be123c" font-weight="bold">15–20 mm</text>
+<text x="140" y="120" text-anchor="end" fill="#475569">Khổ A4</text>
+<text x="140" y="137" text-anchor="end" fill="#475569">210 × 297 mm</text>
+<text x="140" y="154" text-anchor="end" fill="#475569">giấy dọc</text>
+<text x="430" y="120" fill="#2b579a">Vùng soạn thảo</text>
+<text x="430" y="137" fill="#2b579a">(nét đứt)</text>
+<text x="430" y="200" fill="#475569">Lề trái rộng hơn</text>
+<text x="430" y="217" fill="#475569">để đóng ghim,</text>
+<text x="430" y="234" fill="#475569">đóng gáy</text>
+</g></svg><figcaption>Hình: Lề trang A4 theo Nghị định 30/2020/NĐ-CP</figcaption></figure><h4 class="sub">6.2. Quy tắc trình bày văn bản hành chính theo Nghị định 30/2020/NĐ-CP</h4><p>Văn bản hành chính (đơn, công văn, thông báo, giấy mời, báo cáo, biên bản…) phải trình bày theo <strong>Phụ lục I, Nghị định 30/2020/NĐ-CP</strong> về công tác văn thư:</p><div class="tbl"><table><thead><tr><th>Yếu tố</th><th>Quy định</th><th>Thiết lập trong Word</th></tr></thead><tbody><tr><td>Khổ giấy</td><td>A4 (210 × 297 mm), trình bày theo chiều dài khổ giấy</td><td>Size: A4; Orientation: Portrait</td></tr><tr><td>Lề trên, lề dưới</td><td>Cách mép trên và mép dưới <strong>20 – 25 mm</strong></td><td>Top, Bottom: 2 cm – 2,5 cm</td></tr><tr><td>Lề trái</td><td>Cách mép trái <strong>30 – 35 mm</strong></td><td>Left: 3 cm – 3,5 cm</td></tr><tr><td>Lề phải</td><td>Cách mép phải <strong>15 – 20 mm</strong></td><td>Right: 1,5 cm – 2 cm</td></tr><tr><td>Phông chữ</td><td>Times New Roman, bộ mã Unicode, màu đen</td><td>Font: Times New Roman</td></tr><tr><td>Nội dung văn bản</td><td>Chữ in thường, <strong>canh đều hai lề</strong>, cỡ chữ <strong>13 – 14</strong></td><td>Ctrl+J; cỡ 13 hoặc 14</td></tr><tr><td>Lùi đầu dòng</td><td>Dòng đầu mỗi đoạn lùi vào <strong>1 cm hoặc 1,27 cm</strong></td><td>Special: First line, By: 1 cm hoặc 1,27 cm</td></tr><tr><td>Khoảng cách đoạn</td><td>Tối thiểu <strong>6 pt</strong></td><td>Spacing Before hoặc After: 6 pt</td></tr><tr><td>Khoảng cách dòng</td><td>Tối thiểu <strong>dòng đơn</strong>, tối đa <strong>1,5 lines</strong></td><td>Line spacing: Single … 1.5 lines</td></tr><tr><td>Số trang</td><td>Chữ số Ả Rập, cỡ 13 – 14, <strong>canh giữa trong phần lề trên</strong>, không hiển thị số ở trang thứ nhất</td><td>Page Number › Top of Page › Plain Number 2; Different First Page</td></tr></tbody></table></div><h4 class="sub">6.3. Phần đầu văn bản: Quốc hiệu, Tiêu ngữ, tên cơ quan</h4><div class="tbl"><table><thead><tr><th>Thành phần</th><th>Trình bày theo Nghị định 30</th></tr></thead><tbody><tr><td>Quốc hiệu "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"</td><td>Chữ in hoa, cỡ 12 – 13, đứng, <strong>đậm</strong>, phía trên cùng bên phải trang đầu</td></tr><tr><td>Tiêu ngữ "Độc lập - Tự do - Hạnh phúc"</td><td>Chữ in thường (viết hoa chữ đầu mỗi cụm), cỡ 13 – 14, đứng, <strong>đậm</strong>, canh giữa dưới Quốc hiệu; giữa các cụm từ có gạch nối (-), có cách chữ</td></tr><tr><td>Đường kẻ dưới Tiêu ngữ</td><td>Nét liền, <strong>dài bằng dòng chữ</strong> Tiêu ngữ</td></tr><tr><td>Tên cơ quan ban hành</td><td>Chữ in hoa, cỡ 12 – 13, đứng, <strong>đậm</strong>, canh giữa dưới tên cơ quan chủ quản (nếu có)</td></tr><tr><td>Tên cơ quan chủ quản</td><td>Chữ in hoa, cỡ 12 – 13, đứng, <strong>không đậm</strong></td></tr><tr><td>Đường kẻ dưới tên cơ quan</td><td>Nét liền, dài từ <strong>1/3 đến 1/2</strong> độ dài dòng chữ, đặt cân giữa</td></tr></tbody></table></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Cách trình bày phần đầu bằng bảng không viền</div><div class="step-b"><ol><li>Chèn bảng 1 hàng × 2 cột: <span class="mn">Insert › Table</span>.</li><li>Cột trái gõ tên cơ quan chủ quản, tên cơ quan; cột phải gõ Quốc hiệu và Tiêu ngữ. Căn giữa cả hai cột.</li><li>Định dạng đúng cỡ chữ, đậm theo bảng trên.</li><li>Vẽ đường kẻ dưới Tiêu ngữ: <span class="mn">Insert › Shapes</span> › Line, giữ <kbd>Shift</kbd> khi kéo cho thẳng; hoặc dùng gạch chân đoạn chữ.</li><li>Bỏ viền bảng: chọn bảng › <span class="mn">Table Design › Borders</span> › <strong>No Border</strong>.</li></ol></div></div><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" height="250" role="img" aria-label="Mẫu trình bày phần đầu văn bản hành chính">
+<rect width="620" height="250" fill="#ffffff"/>
+<rect x="8" y="8" width="604" height="234" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="250" y1="16" x2="250" y2="150" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<g style="font-family:'Times New Roman',Times,serif" fill="#111827" text-anchor="middle">
+<text x="130" y="40" font-size="13">ỦY BAN NHÂN DÂN TP. HỒ CHÍ MINH</text>
+<text x="130" y="60" font-size="13" font-weight="bold">TRƯỜNG CAO ĐẲNG NGHỀ</text>
+<text x="130" y="78" font-size="13" font-weight="bold">THÀNH PHỐ HỒ CHÍ MINH</text>
+<line x1="95" y1="86" x2="165" y2="86" stroke="#111827" stroke-width="1"/>
+<text x="130" y="112" font-size="14">Số: 15/TB-CĐN</text>
+<text x="432" y="40" font-size="13" font-weight="bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</text>
+<text x="432" y="60" font-size="14" font-weight="bold">Độc lập - Tự do - Hạnh phúc</text>
+<line x1="350" y1="68" x2="514" y2="68" stroke="#111827" stroke-width="1"/>
+<text x="432" y="112" font-size="14" font-style="italic">Thành phố Hồ Chí Minh, ngày 02 tháng 01 năm 2027</text>
+<text x="310" y="168" font-size="16" font-weight="bold">THÔNG BÁO</text>
+<text x="310" y="188" font-size="15" font-weight="bold">Về việc tổ chức kiểm tra học phần Tin học</text>
+<line x1="270" y1="196" x2="350" y2="196" stroke="#111827" stroke-width="1"/>
+</g>
+<g style="font-family:Arial,Helvetica,sans-serif" font-size="11" fill="#2b579a">
+<text x="20" y="140">Cột trái: tên cơ quan (in hoa, đậm), số ký hiệu</text>
+<text x="300" y="140">Cột phải: Quốc hiệu – Tiêu ngữ, ngày tháng (nghiêng)</text>
+<text x="20" y="228">Bảng 2 cột, bỏ viền (No Border). Kẻ dưới Tiêu ngữ dài bằng dòng chữ; kẻ dưới tên cơ quan dài 1/3 – 1/2 dòng chữ.</text>
+</g></svg><figcaption>Hình: Mẫu trình bày phần đầu văn bản hành chính</figcaption></figure><h4 class="sub">6.4. Báo cáo, tiểu luận, đồ án</h4><p>Báo cáo thực tập, tiểu luận, đồ án môn học thường trình bày theo <strong>hướng dẫn riêng của từng trường, từng khoa</strong>. Thông lệ hay gặp: A4 dọc; lề trái 3 – 3,5 cm, lề phải 2 cm, lề trên và dưới 2 – 2,5 cm; Times New Roman cỡ 13; giãn dòng 1,3 – 1,5; canh đều hai bên. Khi có hướng dẫn của khoa thì <strong>làm theo hướng dẫn của khoa</strong>.</p><p class="tip"><strong>Mẹo:</strong> Lề trái luôn rộng hơn lề phải vì phần bên trái dùng để <strong>đóng ghim, đóng gáy</strong> khi lưu hồ sơ.</p><div class="wd" id="wd-letrang">
+<p class="wd-t">Thực hành ảo: thiết lập lề trang</p>
+<p class="wd-d">Nhập lề trang (cm) như trong hộp thoại Page Setup. Trang A4 bên phải vẽ đúng tỉ lệ; bảng cho biết lề nào đúng chuẩn Nghị định 30.</p>
+<div class="lt-wrap"><div>
+<div class="wd-grid g2">
+<label>Top (trên)<input type="number" id="lt-t" step="0.1" min="0" max="6" value="2.54"></label>
+<label>Bottom (dưới)<input type="number" id="lt-b" step="0.1" min="0" max="6" value="2.54"></label>
+<label>Left (trái)<input type="number" id="lt-l" step="0.1" min="0" max="6" value="2.54"></label>
+<label>Right (phải)<input type="number" id="lt-r" step="0.1" min="0" max="6" value="2.54"></label>
+</div>
+<div class="wd-row"><button type="button" class="wbtn" data-lt="2.54,2.54,2.54,2.54">Mặc định Word (Normal)</button><button type="button" class="wbtn pri" data-lt="2,2,3,2">Chuẩn NĐ 30</button></div>
+<div class="wd-out" id="lt-out"></div></div>
+<div class="lt-page" id="lt-page"><div class="lt-area" id="lt-area"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</div><h3 class="part" id="b02-p7"><span class="part-no">Phần 7</span>Lỗi thường gặp và cách khắc phục</h3><div class="tbl"><table><thead><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách khắc phục</th></tr></thead><tbody><tr><td>Lề đo bằng inch (1", 1.25")</td><td>Word đang dùng đơn vị inch</td><td>File › Options › Advanced › Centimeters</td></tr><tr><td>Các dòng chữ không thẳng hàng</td><td>Căn bằng dấu cách</td><td>Dùng Tab, bảng không viền hoặc Indent</td></tr><tr><td>Chữ dãn rất rộng ở dòng cuối khi Justify</td><td>Dòng có Shift+Enter ở cuối</td><td>Xóa Shift+Enter, thay bằng Enter</td></tr><tr><td>Khoảng cách đoạn khác nhau</td><td>Lẫn Enter trống và Spacing</td><td>Xóa dòng trống, đặt Spacing After đồng loạt</td></tr><tr><td>Số danh sách không bắt đầu lại từ 1</td><td>Word nối tiếp danh sách trước</td><td>Nhấp phải vào số › Restart at 1</td></tr></tbody></table></div><h3 class="part" id="b02-p8"><span class="part-no">Phần 8</span>Bài thực hành</h3><div class="step box b-home" id="b02-bt2-1"><div class="step-h"><span class="step-n">✎</span>Bài 2.1. Định dạng đoạn văn theo chuẩn</div><div class="step-b"><ol><li>Mở lại <code>B1_HoTen.docx</code>, lưu thành <code>B2_HoTen.docx</code>.</li><li>Thiết lập trang theo Nghị định 30: A4 dọc; lề trên 2 cm, dưới 2 cm, trái 3 cm, phải 2 cm.</li><li>Toàn bộ nội dung: Times New Roman 14, canh đều, lùi đầu dòng 1,27 cm, Spacing After 6 pt, giãn dòng 1,3 (Multiple 1.3).</li><li>Đoạn thứ hai: kẻ khung nét đôi, tô nền xám nhạt; tạo Drop Cap 3 dòng cho đoạn đầu.</li></ol></div></div><div class="step box b-home" id="b02-bt2-2"><div class="step-h"><span class="step-n">✎</span>Bài 2.2. Soạn Đơn xin nghỉ học theo thể thức hành chính</div><div class="step-b"><ol><li>Phần đầu dùng bảng không viền 2 cột: trái để trống hoặc ghi tên trường; phải là Quốc hiệu – Tiêu ngữ (đúng cỡ chữ, đậm, đường kẻ dưới Tiêu ngữ).</li><li>Địa danh, ngày tháng: in nghiêng, căn giữa so với Quốc hiệu.</li><li>Tên văn bản "ĐƠN XIN NGHỈ HỌC": in hoa, đậm, cỡ 14, căn giữa.</li><li>Dòng "Kính gửi:" và các dòng thông tin (Họ tên, Lớp, MSSV, Lý do…) dùng Tab có dấu chấm dẫn đến 16 cm.</li><li>Phần ký tên ở cuối: dùng Center Tab tại 12 cm, gồm "Người làm đơn", "(Ký và ghi rõ họ tên)".</li></ol></div></div><div class="step box b-home" id="b02-bt2-3"><div class="step-h"><span class="step-n">✎</span>Bài 2.3. Danh sách và chia cột – Bản tin Khoa</div><div class="step-b"><ol><li>Tạo danh sách nhiều cấp: 1. Giới thiệu – 1.1 Lịch sử – 1.2 Ngành đào tạo – 2. Hoạt động – 2.1 Câu lạc bộ – 2.2 Hội thao.</li><li>Nhập 3 đoạn tin tức bất kỳ, chia thành 2 cột có đường kẻ giữa; đoạn tiêu đề bản tin không chia cột.</li><li>Tạo dấu đầu dòng bằng ký hiệu ✓ (Define New Bullet › Symbol › phông Wingdings).</li></ol></div></div><div class="step box b-rubric"><div class="step-h"><span class="step-n">★</span>Ghi nhớ cuối buổi</div><div class="step-b"><ul><li>Căn lề đoạn: Ctrl+L / E / R / J; nội dung văn bản hành chính căn đều (Ctrl+J).</li><li>Lùi đầu dòng bằng First line (1 cm hoặc 1,27 cm), không bằng dấu cách hay Tab.</li><li>Khoảng cách đoạn ≥ 6 pt; giãn dòng từ Single đến 1.5 lines.</li><li>Lề trang NĐ 30: trên, dưới 20 – 25 mm; trái 30 – 35 mm; phải 15 – 20 mm; A4 dọc; Times New Roman.</li><li>Tab có dấu chấm dẫn cho dòng điền thông tin; bảng không viền cho phần đầu văn bản và phần ký tên.</li></ul></div></div></div>
+  <nav class="prevnext"><a class="pn prev" href="#b01"><small>Buổi 1</small>Làm quen Word &amp; định dạng ký tự</a><a class="pn next" href="#b03"><small>Buổi 3</small>Bảng biểu &amp; đồ họa</a></nav>
+</article>
+<article class="session" id="b03" data-n="3" hidden>
+  <header class="s-head">
+    <div class="s-num" aria-hidden="true">03</div>
+    <div class="s-meta">
+      <p class="s-group">Giáo án 05 · Xử lý văn bản cơ bản</p>
+      <h2>Bảng biểu, hình ảnh và đối tượng đồ họa</h2>
+      <label class="done-toggle"><input type="checkbox" data-done="3"> Đánh dấu đã học xong buổi này</label>
+    </div>
+  </header>
+  <nav class="s-toc" aria-label="Nội dung buổi 3"><a href="#b03-p1" data-jump="b03-p1"><span>Phần 1</span>Tạo bảng</a><a href="#b03-p2" data-jump="b03-p2"><span>Phần 2</span>Hiệu chỉnh bảng</a><a href="#b03-p3" data-jump="b03-p3"><span>Phần 3</span>Hình ảnh</a><a href="#b03-p4" data-jump="b03-p4"><span>Phần 4</span>Hình vẽ, hộp văn bản, chữ nghệ thuật, SmartArt</a><a href="#b03-p5" data-jump="b03-p5"><span>Phần 5</span>Ký hiệu đặc biệt và công thức toán</a><a href="#b03-p6" data-jump="b03-p6"><span>Phần 6</span>Lỗi thường gặp và cách khắc phục</a><a href="#b03-p7" data-jump="b03-p7"><span>Phần 7</span>Bài thực hành</a></nav>
+  <div class="s-body"><div class="tbl"><table><thead><tr><th>Buổi</th><th>Giáo án</th><th>Thời lượng</th><th>Phân bổ</th></tr></thead><tbody><tr><td>3</td><td>Giáo án 05 – Xử lý văn bản</td><td>4 giờ (240 phút)</td><td>Lý thuyết liên quan 30' · Hướng dẫn ban đầu 38' · Thực hành 150' · Dẫn nhập, củng cố, tự học 22'</td></tr></tbody></table></div><div class="step box b-goal"><div class="step-h"><span class="step-n">◎</span>Mục tiêu</div><div class="step-b"><ul><li>Tạo và hiệu chỉnh được bảng: thêm/xóa hàng cột, gộp/tách ô, căn chỉnh, kẻ khung, tô nền.</li><li>Sắp xếp dữ liệu và tính toán đơn giản trong bảng Word.</li><li>Chèn và bố trí được hình ảnh, hình vẽ, hộp văn bản, chữ nghệ thuật, sơ đồ SmartArt.</li><li>Chèn ký hiệu đặc biệt và công thức toán học.</li></ul></div></div><h3 class="part" id="b03-p1"><span class="part-no">Phần 1</span>Tạo bảng</h3><ul><li><span class="mn">Insert › Table</span> › rê chuột chọn số cột × số hàng (tối đa 10 × 8).</li><li><span class="mn">Insert › Table › Insert Table…</span> › nhập <em>Number of columns</em>, <em>Number of rows</em> – dùng khi bảng lớn.</li><li><span class="mn">Insert › Table › Convert Text to Table</span> – chuyển các dòng chữ đã phân cách bằng Tab hoặc dấu phẩy thành bảng.</li></ul><div class="tbl"><table><thead><tr><th>Di chuyển trong bảng</th><th>Phím</th></tr></thead><tbody><tr><td>Sang ô kế tiếp / ô trước</td><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td></tr><tr><td>Thêm hàng mới ở cuối bảng</td><td>Đứng ở ô cuối cùng, nhấn <kbd>Tab</kbd></td></tr><tr><td>Gõ ký tự Tab trong ô</td><td><kbd>Ctrl+Tab</kbd></td></tr></tbody></table></div><h3 class="part" id="b03-p2"><span class="part-no">Phần 2</span>Hiệu chỉnh bảng</h3><p>Khi con trỏ nằm trong bảng, Ribbon hiện thêm 2 thẻ: <strong>Table Design</strong> (kiểu bảng, khung, nền) và <strong>Layout</strong> (cấu trúc bảng).</p><div class="tbl"><table><thead><tr><th>Muốn</th><th>Lệnh (thẻ Layout của bảng)</th></tr></thead><tbody><tr><td>Thêm hàng trên / dưới</td><td>Insert Above / Insert Below</td></tr><tr><td>Thêm cột trái / phải</td><td>Insert Left / Insert Right</td></tr><tr><td>Xóa ô, hàng, cột, bảng</td><td>Delete › Cells / Rows / Columns / Table</td></tr><tr><td>Gộp nhiều ô thành một</td><td>Chọn các ô › <strong>Merge Cells</strong></td></tr><tr><td>Tách một ô thành nhiều ô</td><td><strong>Split Cells</strong> › nhập số cột, số hàng</td></tr><tr><td>Chiều rộng cột vừa nội dung / vừa trang</td><td>AutoFit › AutoFit Contents / AutoFit Window</td></tr><tr><td>Các cột rộng bằng nhau</td><td>Distribute Columns</td></tr><tr><td>Căn chữ trong ô (9 vị trí)</td><td>Nhóm <strong>Alignment</strong> – thường dùng <em>Align Center Left</em> hoặc <em>Align Center</em></td></tr><tr><td>Xoay hướng chữ</td><td><strong>Text Direction</strong></td></tr><tr><td>Lặp lại dòng tiêu đề khi bảng sang trang</td><td>Chọn dòng tiêu đề › <strong>Repeat Header Rows</strong></td></tr><tr><td>Sắp xếp dữ liệu</td><td><strong>Sort</strong> › chọn cột, kiểu dữ liệu (Text, Number, Date), tăng/giảm</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>Định dạng (thẻ Table Design)</th><th>Cách làm</th></tr></thead><tbody><tr><td>Kiểu bảng có sẵn</td><td>Table Styles – chọn một kiểu, bỏ/đánh dấu Header Row, Banded Rows</td></tr><tr><td>Kẻ khung</td><td>Chọn ô › Borders › All Borders / Outside Borders / No Border; chỉnh <em>Pen Style</em>, <em>Pen Weight</em> trước khi kẻ</td></tr><tr><td>Tô nền ô</td><td>Shading › chọn màu</td></tr></tbody></table></div><h4 class="sub">Tính toán đơn giản trong bảng</h4><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Tính tổng, trung bình bằng Formula</div><div class="step-b"><ol><li>Đặt con trỏ vào ô cần tính.</li><li>Thẻ <strong>Layout</strong> của bảng › <strong>Formula</strong>.</li><li>Nhập công thức: <code>=SUM(LEFT)</code> tổng các ô bên trái, <code>=SUM(ABOVE)</code> tổng các ô phía trên, <code>=AVERAGE(LEFT)</code> trung bình. Chọn <em>Number format</em> như <code>0.00</code> nếu cần.</li><li>Khi số liệu thay đổi, chọn ô kết quả nhấn <kbd>F9</kbd> để cập nhật.</li></ol></div></div><p class="tip"><strong>Mẹo:</strong> Word chỉ tính toán đơn giản. Bảng cần nhiều công thức nên làm bằng phần mềm bảng tính rồi dán sang.</p><h4 class="sub">Bảng không viền để trình bày bố cục</h4><p>Ngoài bảng số liệu, bảng còn dùng để <strong>canh bố cục</strong>: phần đầu văn bản (tên cơ quan – Quốc hiệu), phần ký tên nhiều người, phiếu thông tin. Trình bày xong thì bỏ viền (No Border). Bật <span class="mn">Table Design › Borders › View Gridlines</span> để vẫn thấy lưới mờ khi soạn.</p><h3 class="part" id="b03-p3"><span class="part-no">Phần 3</span>Hình ảnh</h3><ul><li>Chèn ảnh: <span class="mn">Insert › Pictures › This Device</span> (ảnh trong máy) hoặc <em>Online Pictures</em>.</li><li>Đổi kích thước: kéo <strong>góc</strong> ảnh để giữ đúng tỉ lệ; chỉnh chính xác ở <span class="mn">Picture Format › Size</span>.</li><li>Cắt ảnh: <span class="mn">Picture Format › Crop</span>.</li><li>Hiệu ứng, khung, chỉnh sáng/tương phản: <span class="mn">Picture Format › Picture Styles, Corrections, Color</span>.</li></ul><div class="tbl"><table><thead><tr><th>Kiểu bố trí (Wrap Text)</th><th>Kết quả</th></tr></thead><tbody><tr><td>In Line with Text</td><td>Ảnh như một ký tự lớn nằm trên dòng chữ (mặc định) – dễ căn giữa, ít bị xô lệch</td></tr><tr><td>Square</td><td>Chữ chạy vòng quanh khung chữ nhật của ảnh</td></tr><tr><td>Tight / Through</td><td>Chữ ôm sát theo đường viền ảnh</td></tr><tr><td>Top and Bottom</td><td>Chữ ở trên và dưới, hai bên ảnh để trống</td></tr><tr><td>Behind Text</td><td>Ảnh nằm dưới chữ (dùng làm nền, hình mờ)</td></tr><tr><td>In Front of Text</td><td>Ảnh nằm đè lên chữ</td></tr></tbody></table></div><div class="wd" id="wd-wrap">
+<p class="wd-t">Thực hành ảo: bố trí ảnh với Wrap Text</p>
+<p class="wd-d">Chọn kiểu bố trí để xem chữ chạy quanh ảnh thế nào.</p>
+<div class="wd-row" id="wr-btns"><button type="button" class="wbtn pri" data-w="inline">In Line with Text</button><button type="button" class="wbtn" data-w="square">Square</button><button type="button" class="wbtn" data-w="tb">Top and Bottom</button><button type="button" class="wbtn" data-w="behind">Behind Text</button><button type="button" class="wbtn" data-w="front">In Front of Text</button></div>
+<div class="wr-page" id="wr-page" data-w="inline"><p>Khoa Công nghệ Thông tin đào tạo các nghề Ứng dụng phần mềm, Quản trị mạng máy tính và Thiết kế đồ họa. <span class="wr-img" aria-label="Ảnh minh họa">ẢNH</span>Sinh viên được học trong phòng máy hiện đại, thực hành trên các phần mềm văn phòng và phần mềm chuyên ngành. Sau khi tốt nghiệp, sinh viên có thể làm việc tại các doanh nghiệp, cơ quan nhà nước hoặc tự kinh doanh. Nhà trường thường xuyên tổ chức hội thảo, tham quan doanh nghiệp để sinh viên tiếp cận thực tế nghề nghiệp.</p></div>
+<div class="wd-out" id="wr-out"></div>
+</div><h3 class="part" id="b03-p4"><span class="part-no">Phần 4</span>Hình vẽ, hộp văn bản, chữ nghệ thuật, SmartArt</h3><div class="tbl"><table><thead><tr><th>Đối tượng</th><th>Lệnh</th><th>Dùng để</th></tr></thead><tbody><tr><td>Shapes (hình vẽ)</td><td><span class="mn">Insert › Shapes</span></td><td>Mũi tên, khung, đường kẻ, sơ đồ đơn giản. Giữ <kbd>Shift</kbd> khi vẽ để có hình vuông, tròn, đường thẳng</td></tr><tr><td>Text Box</td><td><span class="mn">Insert › Text Box › Draw Text Box</span></td><td>Khung chữ đặt tự do trên trang (chú thích, khung nổi bật)</td></tr><tr><td>WordArt</td><td><span class="mn">Insert › WordArt</span></td><td>Chữ nghệ thuật cho tiêu đề tờ rơi, bản tin</td></tr><tr><td>SmartArt</td><td><span class="mn">Insert › SmartArt</span></td><td>Sơ đồ tổ chức (Hierarchy), quy trình (Process), chu trình (Cycle). Nhập chữ ở khung <em>Text Pane</em></td></tr><tr><td>Nhóm đối tượng</td><td>Chọn nhiều đối tượng (giữ <kbd>Shift</kbd>) › nhấp phải › <strong>Group</strong></td><td>Di chuyển cả sơ đồ cùng lúc không bị xô lệch</td></tr></tbody></table></div><h3 class="part" id="b03-p5"><span class="part-no">Phần 5</span>Ký hiệu đặc biệt và công thức toán</h3><ul><li>Ký hiệu: <span class="mn">Insert › Symbol › More Symbols</span> – phông <em>Symbol</em>, <em>Wingdings</em> có ☎ ✉ ✓ ✗ ☐ ★…</li><li>Công thức toán: <span class="mn">Insert › Equation</span> hoặc <kbd>Alt+=</kbd>. Dùng các mẫu Fraction (phân số), Script (mũ, chỉ số), Radical (căn), Integral…</li><li>Ví dụ gõ nhanh trong khung công thức: <code>x^2</code> → x², <code>a/b</code> rồi cách → phân số, <code>\sqrt</code> → căn bậc hai.</li></ul><h3 class="part" id="b03-p6"><span class="part-no">Phần 6</span>Lỗi thường gặp và cách khắc phục</h3><div class="tbl"><table><thead><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách khắc phục</th></tr></thead><tbody><tr><td>Ảnh nhảy lung tung khi gõ thêm chữ</td><td>Ảnh đang ở chế độ Square/Tight gắn với đoạn khác</td><td>Đặt ảnh In Line with Text, hoặc Position › <em>Fix position on page</em></td></tr><tr><td>Ảnh bị méo</td><td>Kéo cạnh thay vì kéo góc</td><td>Picture Format › Size › đánh dấu <em>Lock aspect ratio</em>, hoặc Reset Picture</td></tr><tr><td>Bảng tràn ra ngoài lề</td><td>Cột quá rộng</td><td>AutoFit Window</td></tr><tr><td>Dòng tiêu đề bảng không lặp ở trang sau</td><td>Chưa bật Repeat Header Rows</td><td>Chọn dòng tiêu đề › Repeat Header Rows</td></tr><tr><td>Sơ đồ vẽ bằng Shapes bị vỡ khi di chuyển</td><td>Chưa nhóm các hình</td><td>Chọn hết › Group</td></tr></tbody></table></div><h3 class="part" id="b03-p7"><span class="part-no">Phần 7</span>Bài thực hành</h3><div class="step box b-home" id="b03-bt3-1"><div class="step-h"><span class="step-n">✎</span>Bài 3.1. Thời khóa biểu</div><div class="step-b"><ol><li>Tạo bảng 7 cột (Buổi, Thứ 2 … Thứ 7) × 6 hàng; dòng tiêu đề tô nền xanh nhạt, chữ đậm, căn giữa.</li><li>Cột "Buổi": gộp 2 ô thành "Sáng", 2 ô thành "Chiều"; xoay chữ dọc (Text Direction).</li><li>Điền tên môn học, căn giữa tất cả các ô; ô nghỉ ghi "Nghỉ" và tô nền xám.</li></ol></div></div><div class="step box b-home" id="b03-bt3-2"><div class="step-h"><span class="step-n">✎</span>Bài 3.2. Bảng điểm có tính toán và sắp xếp</div><div class="step-b"><ol><li>Bảng gồm: STT, Họ và tên, Điểm Word, Điểm thực hành, Điểm TB – nhập 8 sinh viên.</li><li>Cột Điểm TB dùng Formula <code>=AVERAGE(LEFT)</code> với định dạng 0.0.</li><li>Sắp xếp danh sách theo Điểm TB giảm dần (Sort); bật Repeat Header Rows; kẻ khung đơn toàn bảng, khung đôi viền ngoài.</li></ol></div></div><div class="step box b-home" id="b03-bt3-3"><div class="step-h"><span class="step-n">✎</span>Bài 3.3. Tờ rơi tuyển sinh</div><div class="step-b"><ol><li>Khổ A4 dọc, khung trang (Page Border) kiểu nghệ thuật.</li><li>Tiêu đề "TUYỂN SINH 2027" bằng WordArt; một ảnh minh họa đặt Square bên phải đoạn giới thiệu.</li><li>Hộp Text Box chứa thông tin liên hệ có ký hiệu ☎ ✉; sơ đồ SmartArt dạng Process 4 bước: Đăng ký → Nộp hồ sơ → Xét tuyển → Nhập học.</li></ol></div></div><div class="step box b-home" id="b03-bt3-4"><div class="step-h"><span class="step-n">✎</span>Bài 3.4. Công thức toán</div><div class="step-b"><ol><li>Gõ bằng Equation: phương trình bậc hai và công thức nghiệm x = (−b ± √Δ) / 2a; công thức diện tích hình tròn S = πr².</li></ol></div></div><div class="step box b-rubric"><div class="step-h"><span class="step-n">★</span>Ghi nhớ cuối buổi</div><div class="step-b"><ul><li>Bảng: Insert › Table; Merge/Split Cells; Alignment; Text Direction; Repeat Header Rows; Sort; Formula =SUM(LEFT), =AVERAGE(ABOVE).</li><li>Bảng không viền dùng để canh bố cục phần đầu văn bản, phần ký tên.</li><li>Ảnh: kéo góc để giữ tỉ lệ; Wrap Text quyết định cách chữ chạy quanh ảnh.</li><li>Shapes, Text Box, WordArt, SmartArt; nhóm đối tượng bằng Group; công thức Alt+=.</li></ul></div></div></div>
+  <nav class="prevnext"><a class="pn prev" href="#b02"><small>Buổi 2</small>Đoạn văn, trang &amp; quy tắc canh lề</a><a class="pn next" href="#b04"><small>Buổi 4</small>Nâng cao: mục lục, trộn thư, in ấn</a></nav>
+</article>
+<article class="session" id="b04" data-n="4" hidden>
+  <header class="s-head">
+    <div class="s-num" aria-hidden="true">04</div>
+    <div class="s-meta">
+      <p class="s-group">Giáo án 06 · Xử lý văn bản nâng cao</p>
+      <h2>Định dạng nâng cao: tài liệu nhiều trang, trộn thư và in ấn</h2>
+      <label class="done-toggle"><input type="checkbox" data-done="4"> Đánh dấu đã học xong buổi này</label>
+    </div>
+  </header>
+  <nav class="s-toc" aria-label="Nội dung buổi 4"><a href="#b04-p1" data-jump="b04-p1"><span>Phần 1</span>Kiểu định dạng (Styles)</a><a href="#b04-p2" data-jump="b04-p2"><span>Phần 2</span>Mục lục tự động, chú thích và danh mục hình</a><a href="#b04-p3" data-jump="b04-p3"><span>Phần 3</span>Đầu trang, chân trang, số trang và ngắt phần</a><a href="#b04-p4" data-jump="b04-p4"><span>Phần 4</span>Chú thích cuối trang và siêu liên kết</a><a href="#b04-p5" data-jump="b04-p5"><span>Phần 5</span>Trộn thư (Mail Merge)</a><a href="#b04-p6" data-jump="b04-p6"><span>Phần 6</span>Kiểm tra, bảo vệ, xuất bản và in</a><a href="#b04-p7" data-jump="b04-p7"><span>Phần 7</span>Lỗi thường gặp và cách khắc phục</a><a href="#b04-p8" data-jump="b04-p8"><span>Phần 8</span>Bài thực hành tổng hợp</a></nav>
+  <div class="s-body"><div class="tbl"><table><thead><tr><th>Buổi</th><th>Giáo án</th><th>Thời lượng</th><th>Phân bổ</th></tr></thead><tbody><tr><td>4</td><td>Giáo án 06 – Xử lý văn bản</td><td>4 giờ (240 phút)</td><td>Lý thuyết liên quan 30' · Hướng dẫn ban đầu 38' · Thực hành 150' · Dẫn nhập, củng cố, tự học 22'</td></tr></tbody></table></div><div class="step box b-goal"><div class="step-h"><span class="step-n">◎</span>Mục tiêu</div><div class="step-b"><ul><li>Sử dụng được Styles để định dạng thống nhất các đề mục.</li><li>Tạo được mục lục tự động, chú thích và danh mục hình, bảng.</li><li>Tạo đầu trang, chân trang, đánh số trang; dùng ngắt phần (Section Break) để có trang ngang, trang không đánh số.</li><li>Chèn chú thích cuối trang, siêu liên kết.</li><li>Trộn thư để tạo hàng loạt giấy mời, giấy khen.</li><li>Kiểm tra, bảo vệ, xuất PDF và in văn bản.</li></ul></div></div><h3 class="part" id="b04-p1"><span class="part-no">Phần 1</span>Kiểu định dạng (Styles)</h3><p><strong>Style</strong> là một bộ định dạng có tên (phông, cỡ, đậm, căn lề, khoảng cách…). Áp style cho các đề mục giúp: định dạng thống nhất, sửa một lần đổi toàn bộ, và là <strong>điều kiện để tạo mục lục tự động</strong>.</p><div class="tbl"><table><thead><tr><th>Style</th><th>Dùng cho</th><th>Phím tắt</th></tr></thead><tbody><tr><td>Normal</td><td>Đoạn văn nội dung</td><td><kbd>Ctrl+Shift+N</kbd></td></tr><tr><td>Heading 1</td><td>Chương, phần lớn (CHƯƠNG 1…)</td><td><kbd>Ctrl+Alt+1</kbd></td></tr><tr><td>Heading 2</td><td>Mục (1.1, 1.2…)</td><td><kbd>Ctrl+Alt+2</kbd></td></tr><tr><td>Heading 3</td><td>Tiểu mục (1.1.1…)</td><td><kbd>Ctrl+Alt+3</kbd></td></tr><tr><td>Caption</td><td>Chú thích hình, bảng</td><td></td></tr></tbody></table></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Sửa một style cho đúng quy định</div><div class="step-b"><ol><li>Nhấp phải vào style trong <span class="mn">Home › Styles</span> › <strong>Modify…</strong></li><li>Chọn phông Times New Roman, cỡ, đậm, màu đen.</li><li>Nút <strong>Format › Paragraph</strong>: căn lề, Spacing, Line spacing; <strong>Format › Numbering</strong> nếu muốn đề mục tự đánh số.</li><li>Chọn <em>New documents based on this template</em> nếu muốn dùng cho các file sau. Nhấn OK – mọi đoạn dùng style đó đổi theo.</li></ol></div></div><p class="tip"><strong>Mẹo:</strong> Bật <span class="mn">View › Navigation Pane</span> để thấy cây đề mục bên trái – nhấp để nhảy nhanh, kéo thả để đổi thứ tự cả mục.</p><h3 class="part" id="b04-p2"><span class="part-no">Phần 2</span>Mục lục tự động, chú thích và danh mục hình</h3><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Tạo mục lục tự động</div><div class="step-b"><ol><li>Áp Heading 1, 2, 3 cho tất cả các đề mục.</li><li>Đặt con trỏ ở trang mục lục (thường sau trang bìa).</li><li><span class="mn">References › Table of Contents</span> › chọn <em>Automatic Table 1</em>, hoặc <em>Custom Table of Contents</em> để chọn số cấp (Show levels), kiểu dấu chấm dẫn.</li><li>Khi nội dung thay đổi: nhấp vào mục lục › <strong>Update Table</strong> › <em>Update entire table</em> (hoặc nhấn <kbd>F9</kbd>).</li></ol></div></div><ul><li>Chú thích hình/bảng: chọn hình › <span class="mn">References › Insert Caption</span> › Label: <em>Hình</em> hoặc <em>Bảng</em> (bấm <em>New Label</em> để tạo nhãn tiếng Việt). Word tự đánh số Hình 1, Hình 2…</li><li>Danh mục hình, bảng: <span class="mn">References › Insert Table of Figures</span> › chọn nhãn tương ứng.</li><li>Tham chiếu chéo ("xem Hình 3"): <span class="mn">References › Cross-reference</span> – số tự cập nhật khi thêm/bớt hình.</li></ul><h3 class="part" id="b04-p3"><span class="part-no">Phần 3</span>Đầu trang, chân trang, số trang và ngắt phần</h3><ul><li>Đầu trang/chân trang: <span class="mn">Insert › Header / Footer</span> hoặc nhấp đúp vào vùng lề trên/dưới. Thoát bằng <em>Close Header and Footer</em> hoặc nhấp đúp vào thân văn bản.</li><li>Số trang: <span class="mn">Insert › Page Number</span> › <em>Top of Page</em> (đầu trang, theo NĐ 30 chọn canh giữa) hoặc <em>Bottom of Page</em>.</li><li>Không hiện số ở trang đầu: thẻ Header &amp; Footer › đánh dấu <strong>Different First Page</strong>.</li><li>Bắt đầu đánh số từ một số khác: <span class="mn">Page Number › Format Page Numbers</span> › <em>Start at</em>.</li><li>Trang chẵn, lẻ khác nhau (in hai mặt): <strong>Different Odd &amp; Even Pages</strong>.</li></ul><h4 class="sub">Ngắt phần (Section Break)</h4><p>Một văn bản có thể chia thành nhiều <strong>phần (section)</strong>; mỗi phần có lề, hướng giấy, đầu/chân trang, cách đánh số <strong>riêng</strong>. Chèn bằng <span class="mn">Layout › Breaks</span>:</p><div class="tbl"><table><thead><tr><th>Loại ngắt</th><th>Tác dụng</th></tr></thead><tbody><tr><td>Page (Ctrl+Enter)</td><td>Chỉ sang trang mới, vẫn cùng một phần</td></tr><tr><td>Section Break – Next Page</td><td>Sang trang mới <strong>và</strong> bắt đầu phần mới (dùng nhiều nhất)</td></tr><tr><td>Section Break – Continuous</td><td>Bắt đầu phần mới ngay trên trang hiện tại (ví dụ chia cột một đoạn giữa trang)</td></tr><tr><td>Section Break – Even / Odd Page</td><td>Phần mới bắt đầu ở trang chẵn / lẻ kế tiếp</td></tr></tbody></table></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Bìa và mục lục không đánh số, nội dung đánh số từ 1</div><div class="step-b"><ol><li>Đặt con trỏ cuối trang mục lục › <span class="mn">Layout › Breaks › Next Page</span>.</li><li>Nhấp đúp vào chân (hoặc đầu) trang <strong>đầu tiên của phần nội dung</strong>.</li><li>Bỏ chọn <strong>Link to Previous</strong> (để phần này không dùng chung chân trang với phần trước).</li><li>Chèn số trang › Format Page Numbers › <em>Start at</em>: <strong>1</strong>.</li><li>Lên phần trước (bìa, mục lục) xóa số trang ở đó.</li></ol></div></div><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Một trang ngang giữa các trang dọc (bảng biểu rộng)</div><div class="step-b"><ol><li>Chèn Section Break – Next Page <strong>trước</strong> và <strong>sau</strong> trang cần xoay.</li><li>Đặt con trỏ trong trang đó › <span class="mn">Layout › Orientation › Landscape</span>.</li><li>Chỉ phần đó xoay ngang, các phần khác vẫn dọc.</li></ol></div></div><div class="wd" id="wd-sotrang">
+<p class="wd-t">Thực hành ảo: đánh số trang với ngắt phần</p>
+<p class="wd-d">Báo cáo gồm Bìa, Mục lục và 4 trang nội dung. Thử bật/tắt các tùy chọn để xem số trang hiện ra thế nào.</p>
+<div class="wd-grid">
+<label class="ck"><input type="checkbox" id="st-sec"><span>Có Section Break (Next Page) sau trang Mục lục</span></label>
+<label class="ck"><input type="checkbox" id="st-link" checked><span>Phần nội dung còn <b>Link to Previous</b></span></label>
+<label class="ck"><input type="checkbox" id="st-first"><span>Different First Page</span></label>
+<label>Start at (phần nội dung)<input type="number" id="st-start" min="1" max="9" value="1"></label>
+</div>
+<div class="st-pages" id="st-pages"></div>
+<div class="wd-out" id="st-out"></div>
+</div><h3 class="part" id="b04-p4"><span class="part-no">Phần 4</span>Chú thích cuối trang và siêu liên kết</h3><ul><li>Chú thích cuối trang: <span class="mn">References › Insert Footnote</span> (<kbd>Ctrl+Alt+F</kbd>) – số nhỏ xuất hiện tại chữ, nội dung ở cuối trang. <em>Endnote</em> đặt ở cuối văn bản.</li><li>Siêu liên kết: chọn chữ › <kbd>Ctrl+K</kbd> › nhập địa chỉ web, hoặc chọn <em>Place in This Document</em> để nhảy tới một đề mục. Giữ <kbd>Ctrl</kbd> + nhấp để mở.</li></ul><h3 class="part" id="b04-p5"><span class="part-no">Phần 5</span>Trộn thư (Mail Merge)</h3><p>Trộn thư tạo <strong>hàng loạt văn bản giống nhau, chỉ khác vài thông tin</strong> (giấy mời, giấy khen, phiếu báo điểm, phong bì) từ: một <strong>văn bản mẫu</strong> và một <strong>danh sách dữ liệu</strong>.</p><div class="step box s1"><div class="step-h"><span class="step-n">⚙</span>Các bước trộn thư</div><div class="step-b"><ol><li><strong>Chuẩn bị danh sách</strong>: tạo file Word mới chỉ chứa <strong>một bảng</strong>, dòng đầu là tên trường (không dấu, không khoảng trắng): <code>HoTen | Lop | XepLoai</code>; mỗi dòng sau là một người. Lưu lại, ví dụ <code>DanhSach.docx</code>.</li><li><strong>Soạn văn bản mẫu</strong> (giấy khen), để trống các chỗ sẽ điền thông tin.</li><li><span class="mn">Mailings › Start Mail Merge</span> › <strong>Letters</strong>.</li><li><span class="mn">Mailings › Select Recipients</span> › <strong>Use an Existing List…</strong> › chọn <code>DanhSach.docx</code>.</li><li>Đặt con trỏ vào chỗ trống › <span class="mn">Insert Merge Field</span> › chọn trường (HoTen, Lop…). Trường hiện dạng «HoTen».</li><li><span class="mn">Preview Results</span> để xem trước từng người (nút mũi tên chuyển người).</li><li><span class="mn">Finish &amp; Merge › Edit Individual Documents</span> › <em>All</em> → Word tạo văn bản mới, mỗi người một trang. Lưu hoặc in.</li></ol></div></div><div class="wd" id="wd-tronthu">
+<p class="wd-t">Thực hành ảo: trộn thư</p>
+<p class="wd-d">Sửa văn bản mẫu (giữ nguyên các trường «HoTen», «Lop», «XepLoai») hoặc sửa danh sách, rồi bấm Trộn thư.</p>
+<div class="tt-wrap"><label>Văn bản mẫu<textarea id="tt-mau" rows="6">GIẤY KHEN
+Hiệu trưởng Trường Cao đẳng Nghề TP. Hồ Chí Minh khen thưởng:
+Sinh viên: «HoTen»
+Lớp: «Lop»
+Đã đạt danh hiệu sinh viên «XepLoai» năm học 2026 - 2027.</textarea></label>
+<label>Danh sách (mỗi dòng một người: HoTen; Lop; XepLoai)<textarea id="tt-ds" rows="6">Nguyễn Văn An; T26TP1; Giỏi
+Trần Thị Bình; T26TP1; Khá
+Lê Văn Cường; T26TP1; Xuất sắc</textarea></label></div>
+<div class="wd-row"><button type="button" class="wbtn pri" id="tt-go">Trộn thư (Finish &amp; Merge)</button></div>
+<div class="tt-out" id="tt-out"></div>
+</div><p class="tip"><strong>Mẹo:</strong> Muốn lọc chỉ in cho một số người (ví dụ xếp loại Giỏi): <span class="mn">Mailings › Edit Recipient List</span> › bỏ đánh dấu hoặc dùng <em>Filter</em>.</p><h3 class="part" id="b04-p6"><span class="part-no">Phần 6</span>Kiểm tra, bảo vệ, xuất bản và in</h3><div class="tbl"><table><thead><tr><th>Chức năng</th><th>Lệnh</th></tr></thead><tbody><tr><td>Kiểm tra chính tả</td><td><span class="mn">Review › Spelling &amp; Grammar</span> (<kbd>F7</kbd>). Văn bản tiếng Việt: đặt ngôn ngữ phù hợp hoặc tắt gạch đỏ ở <span class="mn">File › Options › Proofing</span></td></tr><tr><td>Ghi chú, góp ý</td><td><span class="mn">Review › New Comment</span></td></tr><tr><td>Theo dõi chỉnh sửa</td><td><span class="mn">Review › Track Changes</span> – mọi chỗ sửa được tô màu; Accept / Reject để chấp nhận, từ chối</td></tr><tr><td>Đặt mật khẩu mở file</td><td><span class="mn">File › Info › Protect Document › Encrypt with Password</span></td></tr><tr><td>Chỉ cho đọc, hạn chế sửa</td><td><span class="mn">Review › Restrict Editing</span></td></tr><tr><td>Xuất PDF</td><td><span class="mn">File › Export › Create PDF/XPS</span> hoặc Save As › PDF</td></tr><tr><td>In</td><td><span class="mn">File › Print</span> (<kbd>Ctrl+P</kbd>): chọn máy in, số bản (<em>Copies</em>), trang cần in (<em>Pages</em>: <code>1-3,5</code>), in một mặt/hai mặt, khổ giấy</td></tr></tbody></table></div><p class="warn"><strong>Lưu ý:</strong> Trước khi in hay gửi văn bản: <strong>xem trước bản in</strong> (<kbd>Ctrl+P</kbd>) để kiểm tra lề, số trang, trang trống thừa ở cuối, bảng bị cắt.</p><h3 class="part" id="b04-p7"><span class="part-no">Phần 7</span>Lỗi thường gặp và cách khắc phục</h3><div class="tbl"><table><thead><tr><th>Lỗi</th><th>Nguyên nhân</th><th>Cách khắc phục</th></tr></thead><tbody><tr><td>Mục lục không hiện đề mục</td><td>Đề mục chưa gán Heading</td><td>Gán Heading 1/2/3 rồi Update Table</td></tr><tr><td>Mục lục sai số trang</td><td>Chưa cập nhật sau khi sửa</td><td>Update Table › Update entire table</td></tr><tr><td>Xóa số trang ở bìa thì mất số trang cả văn bản</td><td>Các phần còn Link to Previous</td><td>Chèn Section Break, bỏ Link to Previous ở phần nội dung</td></tr><tr><td>Xoay ngang một trang thì cả văn bản xoay</td><td>Chưa ngắt phần</td><td>Chèn Section Break – Next Page trước và sau trang đó</td></tr><tr><td>Trộn thư báo lỗi khi chọn danh sách</td><td>File danh sách có tiêu đề, dòng trống trên bảng</td><td>File danh sách chỉ chứa đúng một bảng, dòng đầu là tên trường</td></tr></tbody></table></div><h3 class="part" id="b04-p8"><span class="part-no">Phần 8</span>Bài thực hành tổng hợp</h3><div class="step box b-home" id="b04-bt4-1"><div class="step-h"><span class="step-n">✎</span>Bài 4.1. Báo cáo nhiều trang</div><div class="step-b"><ol><li>Tạo báo cáo "Tìm hiểu về Microsoft Word" gồm: trang bìa, trang mục lục, 3 chương (mỗi chương 2 – 3 mục, mỗi mục 1 – 2 đoạn).</li><li>Sửa style Heading 1 (14, đậm, in hoa, căn giữa), Heading 2 (13, đậm), Normal (13, canh đều, lùi đầu dòng 1 cm, giãn dòng 1,3).</li><li>Tạo mục lục tự động; chèn 2 hình có chú thích "Hình 1…", "Hình 2…" và danh mục hình.</li><li>Bìa và mục lục không có số trang; phần nội dung đánh số từ 1, canh giữa ở lề trên.</li><li>Chương 3 có một bảng rộng đặt trên trang xoay ngang.</li><li>Đầu trang ghi "Báo cáo môn Tin học", chân trang ghi họ tên sinh viên. Xuất PDF.</li></ol></div></div><div class="step box b-home" id="b04-bt4-2"><div class="step-h"><span class="step-n">✎</span>Bài 4.2. Trộn thư Giấy khen</div><div class="step-b"><ol><li>Tạo <code>DanhSach.docx</code> gồm bảng: HoTen, Lop, XepLoai, NamHoc – 6 sinh viên.</li><li>Soạn mẫu giấy khen khổ A4 ngang, khung trang nghệ thuật, WordArt "GIẤY KHEN".</li><li>Chèn các trường trộn vào đúng vị trí; trộn ra văn bản 6 trang; lưu <code>GiayKhen_TronThu.docx</code>.</li><li>Lọc để chỉ trộn sinh viên xếp loại Giỏi.</li></ol></div></div><div class="step box b-home" id="b04-bt4-3"><div class="step-h"><span class="step-n">✎</span>Bài 4.3. Bảo vệ và in</div><div class="step-b"><ol><li>Đặt mật khẩu mở file cho báo cáo bài 4.1.</li><li>Thiết lập in trang 2 đến 4, in hai mặt; xem trước bản in và chụp màn hình nộp kèm.</li></ol></div></div><div class="step box b-rubric"><div class="step-h"><span class="step-n">★</span>Ghi nhớ cuối buổi</div><div class="step-b"><ul><li>Styles: Normal, Heading 1–3, Caption; sửa bằng Modify – điều kiện để có mục lục tự động.</li><li>Mục lục: References › Table of Contents; nhớ Update Table. Chú thích hình: Insert Caption; danh mục hình: Insert Table of Figures.</li><li>Header/Footer, Page Number, Different First Page; Section Break – Next Page + bỏ Link to Previous để đánh số, xoay trang riêng.</li><li>Trộn thư: danh sách (bảng) + văn bản mẫu → Start Mail Merge › Select Recipients › Insert Merge Field › Finish &amp; Merge.</li><li>Trước khi in: Ctrl+P xem trước; bảo vệ bằng Encrypt with Password, Restrict Editing.</li></ul></div></div></div>
+  <nav class="prevnext"><a class="pn prev" href="#b03"><small>Buổi 3</small>Bảng biểu &amp; đồ họa</a><a class="pn next" href="#b05"><small>Phụ lục</small>Phím tắt &amp; ôn tập</a></nav>
+</article>
+<article class="session" id="b05" data-n="5" hidden>
+  <header class="s-head">
+    <div class="s-num" aria-hidden="true">PL</div>
+    <div class="s-meta">
+      <p class="s-group">Phụ lục · Dùng xuyên suốt 4 buổi</p>
+      <h2>Tổng hợp phím tắt và ôn tập nhanh</h2>
+    </div>
+  </header>
+  <nav class="s-toc" aria-label="Nội dung phụ lục"><a href="#b05-p1" data-jump="b05-p1"><span>Phần 1</span>Bảng phím tắt</a><a href="#b05-p2" data-jump="b05-p2"><span>Phần 2</span>Ôn phím tắt</a></nav>
+  <div class="s-body">
+  <h3 class="part" id="b05-p1"><span class="part-no">Phần 1</span>Bảng phím tắt thường dùng</h3>
+  <div class="sc-grid"><div class="tbl"><table><thead><tr><th colspan="2">Tập tin</th></tr></thead><tbody><tr><td><kbd>Ctrl+N</kbd></td><td>Tạo văn bản mới</td></tr><tr><td><kbd>Ctrl+O</kbd></td><td>Mở văn bản</td></tr><tr><td><kbd>Ctrl+S</kbd></td><td>Lưu</td></tr><tr><td><kbd>F12</kbd></td><td>Lưu với tên khác</td></tr><tr><td><kbd>Ctrl+P</kbd></td><td>In / xem trước bản in</td></tr><tr><td><kbd>Ctrl+W</kbd></td><td>Đóng văn bản</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th colspan="2">Soạn thảo</th></tr></thead><tbody><tr><td><kbd>Ctrl+A</kbd></td><td>Chọn toàn bộ</td></tr><tr><td><kbd>Ctrl+C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>Sao chép / cắt / dán</td></tr><tr><td><kbd>Ctrl+Z</kbd> / <kbd>Y</kbd></td><td>Hoàn tác / làm lại</td></tr><tr><td><kbd>Ctrl+F</kbd></td><td>Tìm kiếm</td></tr><tr><td><kbd>Ctrl+H</kbd></td><td>Tìm và thay thế</td></tr><tr><td><kbd>Ctrl+Enter</kbd></td><td>Ngắt trang</td></tr><tr><td><kbd>Shift+Enter</kbd></td><td>Xuống dòng không tạo đoạn mới</td></tr><tr><td><kbd>Ctrl+Shift+8</kbd></td><td>Hiện/ẩn ký tự ẩn ¶</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th colspan="2">Ký tự</th></tr></thead><tbody><tr><td><kbd>Ctrl+D</kbd></td><td>Hộp thoại Font</td></tr><tr><td><kbd>Ctrl+B</kbd> / <kbd>I</kbd> / <kbd>U</kbd></td><td>Đậm / nghiêng / gạch chân</td></tr><tr><td><kbd>Ctrl+=</kbd></td><td>Chỉ số dưới</td></tr><tr><td><kbd>Ctrl+Shift+=</kbd></td><td>Chỉ số trên</td></tr><tr><td><kbd>Shift+F3</kbd></td><td>Đổi chữ hoa/thường</td></tr><tr><td><kbd>Ctrl+]</kbd> / <kbd>Ctrl+[</kbd></td><td>Tăng / giảm cỡ chữ</td></tr><tr><td><kbd>Ctrl+Space</kbd></td><td>Xóa định dạng ký tự</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th colspan="2">Đoạn văn</th></tr></thead><tbody><tr><td><kbd>Ctrl+L</kbd> / <kbd>E</kbd> / <kbd>R</kbd> / <kbd>J</kbd></td><td>Căn trái / giữa / phải / đều</td></tr><tr><td><kbd>Ctrl+1</kbd> / <kbd>5</kbd> / <kbd>2</kbd></td><td>Giãn dòng đơn / 1,5 / đôi</td></tr><tr><td><kbd>Ctrl+M</kbd> / <kbd>Ctrl+Shift+M</kbd></td><td>Tăng / giảm thụt lề trái</td></tr><tr><td><kbd>Ctrl+Q</kbd></td><td>Xóa định dạng đoạn</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th colspan="2">Nâng cao</th></tr></thead><tbody><tr><td><kbd>Ctrl+Alt+1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Heading 1 / 2 / 3</td></tr><tr><td><kbd>Ctrl+Shift+N</kbd></td><td>Style Normal</td></tr><tr><td><kbd>Ctrl+K</kbd></td><td>Chèn siêu liên kết</td></tr><tr><td><kbd>Ctrl+Alt+F</kbd></td><td>Chèn chú thích cuối trang</td></tr><tr><td><kbd>Alt+=</kbd></td><td>Chèn công thức toán</td></tr><tr><td><kbd>F9</kbd></td><td>Cập nhật trường (mục lục, công thức)</td></tr><tr><td><kbd>F7</kbd></td><td>Kiểm tra chính tả</td></tr></tbody></table></div></div>
+  <h3 class="part" id="b05-p2"><span class="part-no">Phần 2</span>Ôn phím tắt</h3>
+  <p>Đọc chức năng, chọn phím tắt đúng. Câu hỏi được chọn ngẫu nhiên từ bảng trên.</p>
+  <div class="fc"><div class="fc-q" id="fc-q"></div><div class="fc-a" id="fc-a"></div>
+  <div class="wd-row"><button type="button" class="wbtn" id="fc-next">Câu khác</button><span id="fc-s" style="align-self:center;color:var(--muted)"></span></div></div>
+  <script type="application/json" id="fc-data">[["Ctrl+N", "Tạo văn bản mới"], ["Ctrl+O", "Mở văn bản"], ["Ctrl+S", "Lưu"], ["F12", "Lưu với tên khác"], ["Ctrl+P", "In / xem trước bản in"], ["Ctrl+W", "Đóng văn bản"], ["Ctrl+A", "Chọn toàn bộ"], ["Ctrl+C / X / V", "Sao chép / cắt / dán"], ["Ctrl+Z / Y", "Hoàn tác / làm lại"], ["Ctrl+F", "Tìm kiếm"], ["Ctrl+H", "Tìm và thay thế"], ["Ctrl+Enter", "Ngắt trang"], ["Shift+Enter", "Xuống dòng không tạo đoạn mới"], ["Ctrl+Shift+8", "Hiện/ẩn ký tự ẩn ¶"], ["Ctrl+D", "Hộp thoại Font"], ["Ctrl+B / I / U", "Đậm / nghiêng / gạch chân"], ["Ctrl+=", "Chỉ số dưới"], ["Ctrl+Shift+=", "Chỉ số trên"], ["Shift+F3", "Đổi chữ hoa/thường"], ["Ctrl+] / Ctrl+[", "Tăng / giảm cỡ chữ"], ["Ctrl+Space", "Xóa định dạng ký tự"], ["Ctrl+L / E / R / J", "Căn trái / giữa / phải / đều"], ["Ctrl+1 / 5 / 2", "Giãn dòng đơn / 1,5 / đôi"], ["Ctrl+M / Ctrl+Shift+M", "Tăng / giảm thụt lề trái"], ["Ctrl+Q", "Xóa định dạng đoạn"], ["Ctrl+Alt+1 / 2 / 3", "Heading 1 / 2 / 3"], ["Ctrl+Shift+N", "Style Normal"], ["Ctrl+K", "Chèn siêu liên kết"], ["Ctrl+Alt+F", "Chèn chú thích cuối trang"], ["Alt+=", "Chèn công thức toán"], ["F9", "Cập nhật trường (mục lục, công thức)"], ["F7", "Kiểm tra chính tả"]]</script>
+  </div>
+  <nav class="prevnext"><a class="pn prev" href="#b04"><small>Buổi 4</small>Nâng cao: mục lục, trộn thư, in ấn</a><span></span></nav>
+</article>
+
+</div></main>
+<script>
+(function(){
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.querySelector('.menu-btn');
+  const home = document.getElementById('home');
+  const sessions = [...document.querySelectorAll('.session')];
+  const navLinks = [...document.querySelectorAll('.nav-link')];
+  let scrim = null;
+
+  /* ---------- menu (mobile) ---------- */
+  function setMenu(open){
+    sidebar.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    if(open && !scrim){ scrim = document.createElement('div'); scrim.className='scrim'; scrim.onclick=()=>setMenu(false); document.body.appendChild(scrim); }
+    if(!open && scrim){ scrim.remove(); scrim = null; }
+  }
+  menuBtn.addEventListener('click', ()=>setMenu(!sidebar.classList.contains('open')));
+
+  /* ---------- done state ---------- */
+  let done = new Set(store.get('thwbg-done', []));
+  function paintDone(){
+    navLinks.forEach(a=>a.classList.toggle('done', done.has(+a.dataset.n)));
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('done', done.has(+c.dataset.n)));
+    document.querySelectorAll('[data-done]').forEach(cb=>cb.checked = done.has(+cb.dataset.done));
+  }
+  document.querySelectorAll('[data-done]').forEach(cb=>cb.addEventListener('change', ()=>{
+    const n = +cb.dataset.done; cb.checked ? done.add(n) : done.delete(n);
+    store.set('thwbg-done', [...done]); paintDone();
+  }));
+  paintDone();
+
+  /* ---------- routing ---------- */
+  function show(hash){
+    const m = /^#(b\d\d)(?:-.+)?$/.exec(hash || '');
+    const target = m ? document.getElementById(m[1]) : null;
+    home.hidden = !!target;
+    sessions.forEach(s=>s.hidden = s !== target);
+    navLinks.forEach(a=>a.classList.toggle('active', target && a.getAttribute('href') === '#'+target.id));
+    document.querySelector('.nav-home').classList.toggle('active', !target);
+    if(target){
+      store.set('thwbg-last', +target.dataset.n);
+      target.querySelectorAll('.lab').forEach(initLab);
+      const sub = hash.length > 4 ? document.getElementById(hash.slice(1)) : null;
+      requestAnimationFrame(()=>{ if(sub) sub.scrollIntoView(); else window.scrollTo(0,0); });
+      const a = document.querySelector('.nav-link.active');
+      if(a) a.scrollIntoView({block:'nearest'});
+    } else {
+      requestAnimationFrame(()=>window.scrollTo(0,0));
+      const last = store.get('thwbg-last', 0);
+      const btn = document.getElementById('continueBtn');
+      if(last){ btn.href = '#b' + String(last).padStart(2,'0'); btn.textContent = last === 5 ? 'Tiếp tục ôn phím tắt' : 'Học tiếp buổi ' + last; }
+    }
+    setMenu(false);
+    updateProgress();
+  }
+  window.addEventListener('hashchange', ()=>show(location.hash));
+  document.addEventListener('click', e=>{
+    const j = e.target.closest('[data-jump]');
+    if(j){ e.preventDefault(); const el = document.getElementById(j.dataset.jump); if(el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+    const cp = e.target.closest('.copy');
+    if(cp){
+      const txt = cp.parentElement.querySelector('pre').innerText;
+      const ok = ()=>{ cp.textContent='Đã chép'; setTimeout(()=>cp.textContent='Sao chép',1400); };
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok).catch(()=>fallbackCopy(txt, ok)); else fallbackCopy(txt, ok);
+    }
+  });
+  function fallbackCopy(txt, ok){
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove();
+  }
+
+  /* ---------- progress bar ---------- */
+  const pbar = document.getElementById('pbar');
+  function updateProgress(){
+    const h = document.documentElement; const max = h.scrollHeight - h.clientHeight;
+    pbar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+
+  /* ---------- search ---------- */
+  const strip = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+  const idx = {}; sessions.forEach(s=> idx[s.dataset.n] = strip(s.textContent));
+  const titles = {}; navLinks.forEach(a=> titles[a.dataset.n] = strip(a.textContent));
+  const q = document.getElementById('q'), qr = document.getElementById('qr');
+  q.addEventListener('input', ()=>{
+    const v = strip(q.value.trim());
+    if(!v){ navLinks.forEach(a=>a.classList.remove('no-match')); qr.textContent=''; return; }
+    let count = 0;
+    navLinks.forEach(a=>{
+      const n = a.dataset.n; const hit = titles[n].includes(v) || idx[n].includes(v);
+      a.classList.toggle('no-match', !hit); if(hit) count++;
+    });
+    qr.textContent = count ? `Có trong ${count} buổi` : 'Không tìm thấy buổi nào. Thử từ khóa khác.';
+  });
+
+  /* ---------- Code Lab ---------- */
+  const LIBS = {
+    react: '<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.development.js"><\/script>' +
+           '<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.development.js"><\/script>',
+    jquery: '<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>',
+    bootstrap: '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">' +
+               '<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"><\/script>'
+  };
+  const HOOK = function(LABID){
+    function fmt(v){
+      if (typeof v === 'string') return v;
+      if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonymous') + '()';
+      if (v instanceof Error) return v.name + ': ' + v.message;
+      if (v && v.nodeType) return '<' + v.nodeName.toLowerCase() + (v.id ? '#' + v.id : '') + '>';
+      try { const s = JSON.stringify(v, (k, x) => (typeof x === 'function' ? 'ƒ()' : x === undefined ? '__undef__' : (x && x.$$typeof) ? '[React element]' : x), 2);
+            return s === undefined ? String(v) : s.replace(/"__undef__"/g, 'undefined'); } catch (e) { return String(v); }
+    }
+    function send(type, args){ parent.postMessage({ __lab: LABID, type: type, text: Array.prototype.map.call(args, fmt).join(' ') }, '*'); }
+    ['log','info','warn','error'].forEach(function(t){ const o = console[t]; console[t] = function(){ send(t, arguments); o.apply(console, arguments); }; });
+    window.addEventListener('error', function(e){ send('error', [(e.message || 'Lỗi') + (e.lineno ? ' (dòng ' + e.lineno + ')' : '')]); });
+    window.addEventListener('unhandledrejection', function(e){ send('error', ['Uncaught (in promise) ' + fmt(e.reason)]); });
+    const oa = window.alert, oc = window.confirm;
+    window.alert = function(m){ send('info', ['[alert] ' + m]); try { oa.call(window, m); } catch (e) {} };
+    window.confirm = function(m){ const t = performance.now(); let r = false; try { r = oc.call(window, m); } catch (e) {}
+      if (!r && performance.now() - t < 40) { send('info', ['[confirm] "' + m + '" → hộp thoại bị trình duyệt chặn, tự động chọn OK']); return true; }
+      send('info', ['[confirm] "' + m + '" → ' + (r ? 'OK' : 'Hủy')]); return r; };
+  };
+  const labs = {};
+  window.addEventListener('message', e=>{
+    const d = e.data; if(!d || !d.__lab || !labs[d.__lab]) return;
+    const L = labs[d.__lab]; if(e.source !== L.frame.contentWindow) return;
+    L.log(d.type, d.text);
+  });
+  function decode(s){ const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+  function initLab(lab){
+    if(lab.dataset.ready) return; lab.dataset.ready = '1';
+    const id = 'lab' + lab.dataset.lab, mode = lab.dataset.mode;
+    const ta = lab.querySelector('textarea'), frame = lab.querySelector('iframe'), out = lab.querySelector('.console-b');
+    const initial = decode(lab.querySelector('template').innerHTML);
+    ta.value = initial;
+    function log(type, text){
+      const empty = out.querySelector('.empty'); if(empty) empty.remove();
+      const div = document.createElement('div'); div.className = type; div.textContent = text; out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+    function run(){
+      out.innerHTML = '<div class="empty">Chưa có output. Dùng console.log(...) để in kết quả.</div>';
+      const code = ta.value;
+      const body = mode === 'js' ? '<script>\n' + code + '\n<\/script>' : code;
+      frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+        '<script>(' + HOOK.toString() + ')(' + JSON.stringify(id) + ');<\/script>' + (LIBS[mode] || '') +
+        '<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:12px;color:#1f2328;background:#fff;font-size:15px}button{cursor:pointer}</style>' +
+        '</head><body>' + body + '</body></html>';
+    }
+    labs[id] = { frame, log };
+    lab.querySelector('.btn-run').addEventListener('click', run);
+    lab.querySelector('.btn-reset').addEventListener('click', ()=>{ ta.value = initial; run(); });
+    lab.querySelector('.btn-clear').addEventListener('click', ()=>{ out.innerHTML = ''; });
+    ta.addEventListener('keydown', e=>{
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); }
+      else if(e.key === 'Tab' && !e.shiftKey){ e.preventDefault(); const s = ta.selectionStart;
+        ta.setRangeText('    ', s, ta.selectionEnd, 'end'); }
+    });
+    run();
+  }
+
+  show(location.hash);
+})();
+</script>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* ---- Kiểm tra lỗi gõ ---- */
+if($('lg-in')){
+  const rules=[
+    [/ +(?=[.,;:!?)\]”])/g,'Khoảng trắng trước dấu câu / dấu đóng ngoặc'],
+    [/[.,;:!?](?=[A-Za-zÀ-ỹĐđ0-9(“"])/g,'Thiếu khoảng trắng sau dấu câu'],
+    [/[(\[“] +/g,'Khoảng trắng sau dấu mở ngoặc'],
+    [/ {2,}/g,'Thừa khoảng trắng'],
+  ];
+  function check(){
+    const t=$('lg-in').value; const marks=new Array(t.length).fill(0); const cnt={};
+    rules.forEach(([re,name],i)=>{ re.lastIndex=0; let m; while((m=re.exec(t))){ if(/^\d[.,]\d/.test(t.slice(m.index-1,m.index+2))) continue; for(let k=m.index;k<m.index+m[0].length;k++) marks[k]=1; cnt[name]=(cnt[name]||0)+1; if(m[0].length===0) re.lastIndex++; } });
+    let h=''; for(let i=0;i<t.length;i++){ const c=esc(t[i]); h+= marks[i] ? '<span class="lg-err">'+(t[i]===' '?'&nbsp;':c)+'</span>' : c; }
+    const keys=Object.keys(cnt);
+    $('lg-out').innerHTML='<div class="lg-text">'+h+'</div>'+(keys.length?'<table><tr><th>Lỗi</th><th>Số chỗ</th></tr>'+keys.map(k=>'<tr><td>'+k+'</td><td>'+cnt[k]+'</td></tr>').join('')+'</table>':'<p class="ok">Không phát hiện lỗi khoảng trắng, dấu câu.</p>');
+  }
+  function fix(){
+    let t=$('lg-in').value;
+    t=t.replace(/ {2,}/g,' ').replace(/ +([.,;:!?)\]”])/g,'$1').replace(/([(\[“]) +/g,'$1').replace(/([.,;:!?])(?=[A-Za-zÀ-ỹĐđ(“"])/g,'$1 ');
+    $('lg-in').value=t.trim(); check();
+  }
+  $('lg-check').onclick=check; $('lg-fix').onclick=fix; check();
+}
+/* ---- Định dạng đoạn văn ---- */
+if($('dv-align')){
+  const ids=['dv-align','dv-indent','dv-size','dv-line','dv-after'];
+  function upd(){
+    const a=$('dv-align').value, ind=+$('dv-indent').value, sz=+$('dv-size').value, ln=+$('dv-line').value, af=+$('dv-after').value;
+    ['dv-p1','dv-p2'].forEach(id=>{ const p=$(id); p.style.textAlign=a; p.style.textIndent=(ind*37.8*0.62)+'px'; p.style.fontSize=(sz*1.1)+'px'; p.style.lineHeight=(ln*1.16); p.style.marginBottom=(af*1.33)+'px'; });
+    const row=(n,v,ok,need)=>'<tr><td>'+n+'</td><td>'+v+'</td><td class="'+(ok?'ok':'ng')+'">'+(ok?'✓ Đúng':'✗ '+need)+'</td></tr>';
+    $('dv-out').innerHTML='<table><tr><th>Thông số</th><th>Đang đặt</th><th>Theo NĐ 30</th></tr>'+
+      row('Căn lề',{left:'Căn trái',center:'Căn giữa',right:'Căn phải',justify:'Căn đều'}[a],a==='justify','Cần căn đều hai lề')+
+      row('Lùi đầu dòng',String(ind).replace('.',',')+' cm',ind===1||ind===1.27,'Cần 1 cm hoặc 1,27 cm')+
+      row('Cỡ chữ',sz,sz===13||sz===14,'Cần cỡ 13 – 14')+
+      row('Giãn dòng',String(ln).replace('.',','),ln>=1&&ln<=1.5,'Từ dòng đơn đến 1,5 lines')+
+      row('Khoảng cách đoạn',af+' pt',af>=6,'Tối thiểu 6 pt')+'</table>';
+  }
+  ids.forEach(i=>$(i).addEventListener('change',upd));
+  $('dv-nd30').onclick=()=>{ $('dv-align').value='justify'; $('dv-indent').value='1.27'; $('dv-size').value='14'; $('dv-line').value='1.3'; $('dv-after').value='6'; upd(); };
+  upd();
+}
+/* ---- Lề trang ---- */
+if($('lt-t')){
+  const k=['t','b','l','r'];
+  function upd(){
+    const v=k.map(x=>Math.max(0,+$('lt-'+x).value||0));
+    const s=10; const ar=$('lt-area');
+    ar.style.top=(v[0]*s)+'px'; ar.style.bottom=(v[1]*s)+'px'; ar.style.left=(v[2]*s)+'px'; ar.style.right=(v[3]*s)+'px';
+    const chk=[[2,2.5],[2,2.5],[3,3.5],[1.5,2]]; const nm=['Trên (Top)','Dưới (Bottom)','Trái (Left)','Phải (Right)'];
+    $('lt-out').innerHTML='<table><tr><th>Lề</th><th>Đang đặt</th><th>NĐ 30</th></tr>'+v.map((x,i)=>{const ok=x>=chk[i][0]-1e-9&&x<=chk[i][1]+1e-9;return '<tr><td>'+nm[i]+'</td><td>'+String(x).replace('.',',')+' cm</td><td class="'+(ok?'ok':'ng')+'">'+(ok?'✓':'✗')+' '+String(chk[i][0]).replace('.',',')+' – '+String(chk[i][1]).replace('.',',')+' cm</td></tr>';}).join('')+'</table>';
+  }
+  k.forEach(x=>$('lt-'+x).addEventListener('input',upd));
+  document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{ b.dataset.lt.split(',').forEach((x,i)=>$('lt-'+k[i]).value=x); upd(); });
+  upd();
+}
+/* ---- Wrap text ---- */
+if($('wr-page')){
+  const desc={inline:'Ảnh nằm trên dòng như một chữ cái lớn – an toàn nhất, ảnh đi theo chữ.',square:'Chữ chạy vòng quanh khung ảnh.',tb:'Ảnh chiếm trọn một hàng, chữ ở trên và dưới.',behind:'Ảnh nằm dưới chữ – dùng làm hình nền, hình mờ.',front:'Ảnh đè lên chữ – che mất nội dung nếu đặt sai chỗ.'};
+  const btns=[...document.querySelectorAll('#wr-btns .wbtn')];
+  function set(w){ $('wr-page').dataset.w=w; btns.forEach(b=>b.classList.toggle('pri',b.dataset.w===w)); $('wr-out').textContent=desc[w]; }
+  btns.forEach(b=>b.onclick=()=>set(b.dataset.w)); set('inline');
+}
+/* ---- Đánh số trang ---- */
+if($('st-pages')){
+  const names=['Bìa','Mục lục','Chương 1','Chương 1','Chương 2','Chương 3'];
+  function upd(){
+    const sec=$('st-sec').checked, link=$('st-link').checked, first=$('st-first').checked, start=Math.max(1,+$('st-start').value||1);
+    $('st-link').disabled=!sec; $('st-start').disabled=!sec;
+    let h='', note='';
+    names.forEach((nm,i)=>{
+      let num='';
+      if(!sec){ num = (first&&i===0)?'':String(i+1); }
+      else if(i<2){ num = link ? ((first&&i===0)?'':String(i+1)) : ''; }
+      else { num = link ? String(i+1) : String(start+i-2); if(first&&i===2&&!link) num=''; }
+      if(sec&&i===2) h+='<span class="st-sep">Section Break</span>';
+      h+='<div class="st-pg'+(sec&&i>=2?' sec2':'')+'">'+(num?'<b>'+num+'</b>':'')+nm+'</div>';
+    });
+    if(!sec) note='Cả văn bản là một phần: số trang chạy liên tục 1, 2, 3… Không thể bỏ số ở bìa và mục lục mà vẫn giữ số ở nội dung.';
+    else if(link) note='Đã ngắt phần nhưng phần nội dung vẫn <b>Link to Previous</b> nên dùng chung số trang với phần trước. Hãy bỏ chọn ô này.';
+    else note='<span class="ok">Đúng yêu cầu:</span> bìa và mục lục không có số, nội dung đánh số từ '+start+'.'+(first?' Vì đang bật Different First Page nên trang đầu của phần nội dung ẩn số (vẫn được tính là trang '+start+'); thường chỉ bật tùy chọn này cho trang bìa.':'');
+    $('st-pages').innerHTML=h; $('st-out').innerHTML=note;
+  }
+  ['st-sec','st-link','st-first','st-start'].forEach(i=>$(i).addEventListener('input',upd));
+  upd();
+}
+/* ---- Trộn thư ---- */
+if($('tt-go')){
+  function go(){
+    const mau=$('tt-mau').value; const rows=$('tt-ds').value.split('\n').map(r=>r.trim()).filter(Boolean);
+    $('tt-out').innerHTML=rows.map((r,i)=>{ const [HoTen='',Lop='',XepLoai='']=r.split(';').map(x=>x.trim()); const d={HoTen,Lop,XepLoai};
+      const body=esc(mau).replace(/«(\w+)»/g,(m,k)=> k in d ? '<span class="f">'+esc(d[k])+'</span>' : m);
+      return '<div class="tt-page" data-n="Trang '+(i+1)+'">'+body+'</div>'; }).join('') || '<p>Danh sách trống.</p>';
+  }
+  $('tt-go').onclick=go; go();
+}
+/* ---- Thẻ ôn phím tắt ---- */
+if($('fc-q')){
+  const data=JSON.parse($('fc-data').textContent); let cur=null, score=0, total=0;
+  function next(){
+    cur=data[Math.floor(Math.random()*data.length)];
+    const opts=[cur]; while(opts.length<4){ const o=data[Math.floor(Math.random()*data.length)]; if(!opts.includes(o)) opts.push(o); }
+    opts.sort(()=>Math.random()-.5);
+    $('fc-q').textContent=cur[1]+' ?';
+    $('fc-a').innerHTML=opts.map(o=>'<button type="button">'+esc(o[0])+'</button>').join('');
+    [...$('fc-a').children].forEach((b,i)=>b.onclick=()=>{ total++; if(opts[i]===cur){score++; b.classList.add('right');} else { b.classList.add('wrong'); [...$('fc-a').children][opts.indexOf(cur)].classList.add('right'); } $('fc-s').textContent='Đúng '+score+' / '+total; setTimeout(next,900); });
+  }
+  $('fc-next').onclick=next; next();
+}
+})();
+</script>
+
+</body>
+</html>
